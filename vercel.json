@@ -1,0 +1,7 @@
+{
+  "buildCommand": "npm run build:vercel",
+  "functions": {
+    "src/app/api/essay/grade/route.ts": { "regions": ["fra1"], "maxDuration": 30 },
+    "src/app/api/health/route.ts": { "regions": ["fra1"], "maxDuration": 10 }
+  }
+}

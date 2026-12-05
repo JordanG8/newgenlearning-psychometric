@@ -1,0 +1,40 @@
+{
+  "name": "newgenlearning-psychometric",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "build:vercel": "node scripts/vercel-build.mjs",
+    "start": "next start",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "node --env-file-if-exists=.env.local ./node_modules/drizzle-kit/bin.cjs migrate",
+    "typecheck": "next typegen && tsc --noEmit",
+    "lint": "eslint",
+    "test": "vitest run src"
+  },
+  "dependencies": {
+    "@fontsource-variable/assistant": "^5.2.5",
+    "@neon/auth": "^0.8.2",
+    "@neondatabase/serverless": "^1.0.2",
+    "ai": "^7.0.177",
+    "drizzle-orm": "^0.45.4",
+    "katex": "^0.16.22",
+    "next": "^16.4.6",
+    "react": "^19.3.0",
+    "react-dom": "^19.3.0",
+    "zod": "^3.25.0"
+  },
+  "devDependencies": {
+    "@types/katex": "^0.16.7",
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "drizzle-kit": "^0.31.11",
+    "eslint": "^9.0.0",
+    "eslint-config-next": "^16.4.6",
+    "tsx": "^4.19.4",
+    "typescript": "^5.8.0",
+    "vitest": "^4.1.12"
+  }
+}

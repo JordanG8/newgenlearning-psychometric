@@ -1,0 +1,29 @@
+# Dependencies
+node_modules/
+
+# Next.js & Build
+.next/
+out/
+build/
+next-env.d.ts
+tsconfig.tsbuildinfo
+
+# Vercel
+.vercel/
+
+# Environment variables
+.env*
+!.env.example
+
+# Local NITE PDFs, page renders, and extracted question data (code-only public repo)
+local_data/
+*.pdf
+
+# Testing & coverage
+coverage/
+playwright-report/
+test-results/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
