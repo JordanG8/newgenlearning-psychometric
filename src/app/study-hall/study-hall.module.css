@@ -1,0 +1,13 @@
+.rowLink {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 20px;
+  min-height: 44px;
+  color: var(--ink);
+  transition: background 120ms var(--ease);
+}
+
+.rowLink:hover {
+  background: #1f1f1c;
+}
