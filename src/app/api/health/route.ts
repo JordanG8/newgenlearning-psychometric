@@ -1,14 +1,16 @@
 import { sql } from "drizzle-orm";
 import { getDb } from "@/lib/db";
-import { niteExams, questions } from "@/lib/db/schema";
+import { niteExams, questions, studyLessons } from "@/lib/db/schema";
 
-export async function GET() {
+export async function GET(request: Request) {
   const databaseConfigured = Boolean(process.env.DATABASE_URL);
   const neonAuthConfigured = Boolean(
     process.env.NEON_AUTH_BASE_URL && process.env.NEON_AUTH_COOKIE_SECRET,
   );
   const aiGatewayConfigured = Boolean(
-    process.env.VERCEL_OIDC_TOKEN || process.env.AI_GATEWAY_API_KEY,
+    process.env.VERCEL_OIDC_TOKEN ||
+      process.env.AI_GATEWAY_API_KEY ||
+      request.headers.get("x-vercel-oidc-token"),
   );
 
   if (!databaseConfigured) {
@@ -37,6 +39,9 @@ export async function GET() {
         verified: sql<number>`count(*) filter (where ${questions.qaVerified} = true)::int`,
       })
       .from(questions);
+    const [lessonCountRow] = await db
+      .select({ count: sql<number>`count(*)::int` })
+      .from(studyLessons);
 
     return Response.json({
       ok: true,
@@ -48,6 +53,7 @@ export async function GET() {
         exams: examCountRow?.count ?? 0,
         questionsTotal: questionCountRow?.total ?? 0,
         questionsVerified: questionCountRow?.verified ?? 0,
+        studyLessons: lessonCountRow?.count ?? 0,
       },
     });
   } catch (error) {

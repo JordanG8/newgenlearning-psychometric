@@ -2,6 +2,7 @@
   color-scheme: dark;
   --background: #111110;
   --surface: #1a1a18;
+  --surface-alt: #161614;
   --line: #2a2a26;
   --ink: #eee9df;
   --soft: #c9c3b8;
@@ -9,6 +10,9 @@
   --faint: #5a5650;
   --verbal: #f2c14e;
   --quant: #7fb0ff;
+  --quant-soft: #a9c9ff;
+  --quant-wash: #1d2636;
+  --quant-deep: #2c3a52;
   --accent: #f2c14e;
   --correct: #7fd49a;
   --partial: #d6b874;
@@ -82,4 +86,40 @@ button:disabled {
   direction: ltr;
   unicode-bidi: isolate;
   display: inline-block;
+}
+
+.katex {
+  font-size: 1.1em;
+}
+
+.katex-display {
+  margin: 0;
+}
+
+@keyframes flowRing {
+  0% {
+    box-shadow: 0 0 0 0 rgba(127, 212, 154, 0.45);
+  }
+  100% {
+    box-shadow: 0 0 0 10px rgba(127, 212, 154, 0);
+  }
+}
+
+@keyframes drawerSlide {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

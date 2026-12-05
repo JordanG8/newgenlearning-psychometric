@@ -5,6 +5,7 @@ export function proxy(request: NextRequest) {
   return getNeonAuth()?.middleware({
     publicRoutes: [
       "/",
+      "/sign-in",
       "/setup-check",
       "/exam",
       "/review",
@@ -18,6 +19,10 @@ export const config = {
   matcher: [
     {
       source: "/",
+      has: [{ type: "query", key: "neon_auth_session_verifier" }],
+    },
+    {
+      source: "/sign-in",
       has: [{ type: "query", key: "neon_auth_session_verifier" }],
     },
     {
