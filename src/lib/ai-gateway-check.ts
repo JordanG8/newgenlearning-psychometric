@@ -42,7 +42,6 @@ export async function checkAiGateway(oidcHeader: string | null): Promise<AiGatew
       model,
       latencyMs: Date.now() - started,
       auth,
-      // eslint-disable-next-line no-control-regex
       error: (error instanceof Error ? error.message : String(error)).replace(/\u001b\[\d+m/g, "").trim(),
     };
   }
