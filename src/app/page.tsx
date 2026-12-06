@@ -21,21 +21,6 @@ async function HomeContent() {
     ? Math.max(4, Math.min(96, analytics.flow.accuracyPct))
     : 70;
 
-  const links = (
-    <nav aria-label="קישורים" className={styles.links}>
-      <Link href="/study-hall">חדר לימוד</Link>
-      {user && <Link href="/profile">היסטוריה</Link>}
-      {analytics?.latestSessionId && (
-        <Link href={`/review/${analytics.latestSessionId}`}>תחקור אחרון</Link>
-      )}
-      <a href="https://ozar-sigma.vercel.app" target="_blank" rel="noreferrer">
-        אוצר
-      </a>
-      <a href="https://maarich.vercel.app" target="_blank" rel="noreferrer">
-        מעריך
-      </a>
-    </nav>
-  );
 
   const cta = (
     <Link href={user ? "/exam/new" : "/sign-in"} className={styles.primaryCta}>
@@ -106,7 +91,6 @@ async function HomeContent() {
             </section>
 
             {cta}
-            {links}
           </div>
 
           <div className={styles.col}>
@@ -164,7 +148,6 @@ async function HomeContent() {
           <h1 className={styles.introTitle}>סימולטור פסיכומטרי</h1>
           <p className={styles.introText}>שאלות אמת של מאל״ו, ציון משוער ותחקור לכל שאלה.</p>
           {cta}
-          {links}
         </main>
       )}
     </div>

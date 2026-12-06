@@ -1,4 +1,6 @@
 import { connection } from "next/server";
+import { headers } from "next/headers";
+import { checkAiGateway } from "@/lib/ai-gateway-check";
 import { Suspense } from "react";
 import { sql } from "drizzle-orm";
 import { getDb } from "@/lib/db";
@@ -37,6 +39,10 @@ async function SetupStatus() {
   const auth = getNeonAuth();
   const session = auth ? await auth.getSession() : null;
   const user = session?.data?.user ?? null;
+  // Live model call, only for signed-in users (it spends gateway credits)
+  const ai = user
+    ? await checkAiGateway((await headers()).get("x-vercel-oidc-token"))
+    : null;
 
   return (
     <div style={{ display: "grid", gap: "1.25rem" }}>
@@ -56,6 +62,19 @@ async function SetupStatus() {
           שאלות מאל״ו מאומתות (Pilot 1): {verifiedQuestions} / {totalQuestions} ({examCount} בחינות)
         </p>
         <p>Neon Auth: {auth ? "מוגדר" : "ממתין ל-NEON_AUTH_BASE_URL"}</p>
+        <p>
+          AI Gateway:{" "}
+          {!ai
+            ? "התחברו כדי לבדוק"
+            : ai.ok
+              ? `מחובר · ${ai.model} · ${ai.latencyMs}ms`
+              : `לא עובד · ${ai.model}`}
+        </p>
+        {ai && !ai.ok && ai.error && (
+          <p dir="ltr" style={{ fontSize: "13px", color: "var(--wrong)", textAlign: "left" }}>
+            {ai.error}
+          </p>
+        )}
       </section>
 
       <SignInCheck

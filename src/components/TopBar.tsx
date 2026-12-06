@@ -107,7 +107,6 @@ export function TopBar({
             alt="NewGenLearning"
             className={styles.logo}
           />
-          <span className={styles.badge}>פסיכומטרי</span>
         </Link>
 
         <nav aria-label="ניווט ראשי" data-bottom-nav className={styles.nav}>

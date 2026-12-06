@@ -31,13 +31,6 @@
   height: 28px;
 }
 
-.badge {
-  font-size: 13px;
-  color: var(--dim);
-  padding-inline-start: 10px;
-  border-inline-start: 1px solid var(--line);
-}
-
 .nav {
   display: flex;
   gap: 6px;
