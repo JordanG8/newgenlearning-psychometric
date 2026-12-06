@@ -1,6 +1,7 @@
 import { generateText, Output } from "ai";
 import { z } from "zod";
 import { mapEssayRubricToScaled } from "./scoring";
+import { getAiGatewayModel } from "./ai-gateway-check";
 
 const EssayRubricSchema = z.object({
   contentScore: z
@@ -52,7 +53,7 @@ export async function gradeEssay(params: {
   mode: "short" | "full";
 }): Promise<GradedEssayResult> {
   const { promptHe, essayText, wordCount, mode } = params;
-  const modelId = process.env.AI_GATEWAY_MODEL ?? "google/gemini-2.5-flash";
+  const modelId = getAiGatewayModel();
 
   const expectedLengthGuidance =
     mode === "short"

@@ -1,6 +1,15 @@
 import { generateText, Output } from "ai";
 import { z } from "zod";
 
+/**
+ * The model id from AI_GATEWAY_MODEL, cleaned of invisible characters
+ * (a pasted value can carry a BOM, which breaks the gateway request header).
+ */
+export function getAiGatewayModel(): string {
+  const raw = (process.env.AI_GATEWAY_MODEL ?? "").replace(/[\uFEFF\u200B-\u200F\u202A-\u202E]/g, "").trim();
+  return raw || "google/gemini-2.5-flash";
+}
+
 export interface AiGatewayCheck {
   ok: boolean;
   model: string;
@@ -15,7 +24,7 @@ export interface AiGatewayCheck {
  * passing check means essay grading can reach the model.
  */
 export async function checkAiGateway(oidcHeader: string | null): Promise<AiGatewayCheck> {
-  const model = process.env.AI_GATEWAY_MODEL ?? "google/gemini-2.5-flash";
+  const model = getAiGatewayModel();
   const auth = process.env.AI_GATEWAY_API_KEY
     ? "api-key"
     : process.env.VERCEL_OIDC_TOKEN || oidcHeader
