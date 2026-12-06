@@ -334,7 +334,7 @@ export function LessonPlayerClient({
                 fontWeight: 700,
               }}
             >
-              לתרגול מונחה ←
+              לתרגול מונחה
             </button>
           </section>
         )}
@@ -481,7 +481,7 @@ export function LessonPlayerClient({
                     fontWeight: 700,
                   }}
                 >
-                  {qi + 1 < guidedList.length ? "לשאלה הבאה ←" : "לבדיקת דקה ←"}
+                  {qi + 1 < guidedList.length ? "לשאלה הבאה" : "לבדיקת דקה"}
                 </button>
               </>
             )}
@@ -652,7 +652,7 @@ export function LessonPlayerClient({
                   href="/study-hall"
                   style={{ fontSize: "14px", fontWeight: 700, whiteSpace: "nowrap" }}
                 >
-                  לחדר הלימוד ←
+                  לחדר הלימוד
                 </Link>
               </div>
             )}

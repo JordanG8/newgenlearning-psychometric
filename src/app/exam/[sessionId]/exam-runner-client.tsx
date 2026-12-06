@@ -429,10 +429,10 @@ export function ExamRunnerClient({ sessionId }: { sessionId: string }) {
               }}
             >
               {sectionPos + 1 < sections.length
-                ? "סיום כתיבה ומעבר לפרק הבא ←"
+                ? "סיום כתיבה ומעבר לפרק הבא"
                 : submitting
                   ? "בודק חיבור…"
-                  : "הגשה ←"}
+                  : "הגשה"}
             </button>
           </div>
         </header>

@@ -47,20 +47,7 @@ async function HomeContent() {
             <section aria-label="ציון ומוכנות" className={styles.card}>
               <div className={styles.cardHead}>
                 <span style={{ fontSize: "13px", color: "var(--dim)" }}>
-                  ציון משוער · אחרי סימולציה מ-{analytics.latestDateLabel}
-                </span>
-                <span className={styles.splitPill}>
-                  <span
-                    className={styles.dot}
-                    style={{ background: "var(--verbal)" }}
-                  />
-                  50% מילולי
-                  <span style={{ color: "var(--faint)" }}>·</span>
-                  <span
-                    className={styles.dot}
-                    style={{ background: "var(--quant)" }}
-                  />
-                  50% כמותי
+                  ציון משוער · סימולציה מ-{analytics.latestDateLabel}
                 </span>
               </div>
 
@@ -196,7 +183,7 @@ async function HomeContent() {
                   alignItems: "center",
                 }}
               >
-                <h2 style={{ fontSize: "18px", fontWeight: 700 }}>
+                <h2 style={{ fontSize: "16px", fontWeight: 700 }}>
                   אזור הזרימה
                 </h2>
                 <span
@@ -243,7 +230,7 @@ async function HomeContent() {
                     fontWeight: 600,
                   }}
                 >
-                  60%–80% אזור הזרימה
+                  60%–80%
                 </span>
                 <span style={{ width: "20%", textAlign: "left" }}>קל מדי</span>
               </div>
@@ -266,8 +253,8 @@ async function HomeContent() {
               className={`${styles.card} ${styles.leaksCard}`}
               style={{ padding: "18px 22px 6px" }}
             >
-              <h2 style={{ fontSize: "18px", fontWeight: 700 }}>
-                המסלול הכי מהיר ל-+40 נקודות
+              <h2 style={{ fontSize: "16px", fontWeight: 700 }}>
+                איפה הולכות הנקודות
               </h2>
               <p
                 className={styles.leaksSub}
@@ -277,12 +264,11 @@ async function HomeContent() {
                   color: "var(--dim)",
                 }}
               >
-                הדליפות הגדולות, לפי השפעה על הציון
+                לפי הערכת נקודות שאבדו
               </p>
 
               {analytics.leaks.length > 0 ? (
                 analytics.leaks.slice(0, 3).map((leak) => {
-                  const isQuant = leak.accent === "var(--quant)";
                   return (
                     <div key={leak.rank} className={styles.leakRow}>
                       <span
@@ -310,28 +296,20 @@ async function HomeContent() {
                         </div>
                       </div>
                       <span
+                        dir="ltr"
                         style={{
                           fontSize: "15px",
                           fontWeight: 700,
-                          color: "var(--wrong)",
+                          color: "var(--soft)",
                         }}
                       >
-                        ~{leak.estimatedPointsLost} נק׳
+                        −{leak.estimatedPointsLost}
                       </span>
                       <Link
                         href={`/study-hall/${leak.lessonId}`}
-                        style={{
-                          fontSize: "13px",
-                          fontWeight: 700,
-                          color: isQuant ? "var(--quant-soft)" : "var(--verbal)",
-                          border: `1px solid ${isQuant ? "var(--quant-deep)" : "var(--verbal-line)"}`,
-                          background: isQuant ? "var(--quant-wash)" : "transparent",
-                          borderRadius: "4px",
-                          padding: "10px 14px",
-                          whiteSpace: "nowrap",
-                        }}
+                        className={styles.leakLink}
                       >
-                        שיעור 5 דק׳ ←
+                        לשיעור
                       </Link>
                     </div>
                   );
@@ -345,7 +323,7 @@ async function HomeContent() {
                     borderTop: "1px solid var(--line)",
                   }}
                 >
-                  אין דליפות בולטות כרגע — מצוינות יציבה בכל התחומים!
+                  אין נקודות חלשות בולטות כרגע.
                 </div>
               )}
             </section>
@@ -356,45 +334,13 @@ async function HomeContent() {
           <>
           <div className={styles.colMain}>
           <section className={styles.card}>
-            <div className={styles.cardHead}>
-              <span style={{ fontSize: "13px", color: "var(--accent-soft)", fontWeight: 700 }}>
-                מתכונת דו-תחומית · דצמבר 2026
-              </span>
-              <span className={styles.splitPill}>
-                <span
-                  className={styles.dot}
-                  style={{ background: "var(--verbal)" }}
-                />
-                50% מילולי
-                <span style={{ color: "var(--faint)" }}>·</span>
-                <span
-                  className={styles.dot}
-                  style={{ background: "var(--quant)" }}
-                />
-                50% כמותי
-              </span>
-            </div>
-            <h1 style={{ fontSize: "28px", fontWeight: 800, marginTop: "12px", lineHeight: 1.2 }}>
-              אימון שקוף, מדויק ובקצב זרימה
+            <h1 style={{ fontSize: "24px", fontWeight: 700, lineHeight: 1.3 }}>
+              סימולטור פסיכומטרי
             </h1>
-            <p style={{ color: "var(--soft)", marginTop: "10px", fontSize: "16px", lineHeight: 1.65 }}>
-              סימולציות מקוצרות משאלות אמת של מאל״ו, ציון משוער בסקאלת 200–800, בדיקת חיבור
-              אוטומטית לפי מחוון מאל״ו, תחקור חכם בסגנון Chess.com, ושיעורי 5 דקות בחדר הלימוד.
+            <p style={{ color: "var(--soft)", marginTop: "8px", fontSize: "16px", lineHeight: 1.6 }}>
+              סימולציות מקוצרות משאלות אמת של מאל״ו, ציון משוער 200–800, תחקור לכל שאלה
+              ושיעורים קצרים לפי הנקודות החלשות שלך.
             </p>
-            <div className={styles.domainGrid}>
-              <div className={styles.domainTile}>
-                <span style={{ fontSize: "14px", color: "var(--soft)" }}>שאלות אמת</span>
-                <span style={{ fontSize: "16px", fontWeight: 700, color: "var(--accent-soft)" }}>
-                  קישור לעמ׳ ב-PDF
-                </span>
-              </div>
-              <div className={styles.domainTile}>
-                <span style={{ fontSize: "14px", color: "var(--soft)" }}>חדר לימוד</span>
-                <span style={{ fontSize: "16px", fontWeight: 700, color: "var(--quant)" }}>
-                  15 שיעורי 5 דק׳
-                </span>
-              </div>
-            </div>
           </section>
           </div>
           <div className={styles.colSide}>
@@ -423,15 +369,15 @@ function HomeCta({
           href={user ? "/exam/new" : "/sign-in"}
           className={styles.primaryCta}
         >
-          {user ? "בניית סימולציה מותאמת ←" : "התחברות ותחילת סימולציה ←"}
+          {user ? "סימולציה חדשה" : "התחברות"}
         </Link>
 
         <div className={styles.subLinks}>
-          <Link href="/study-hall">חדר לימוד (15 שיעורים)</Link>
+          <Link href="/study-hall">חדר לימוד</Link>
           {user && <Link href="/profile">היסטוריית בחינות</Link>}
           {latestSessionId && (
             <Link href={`/review/${latestSessionId}`}>
-              תחקור אחרון · {latestDateLabel}
+              תחקור אחרון ({latestDateLabel})
             </Link>
           )}
         </div>
@@ -443,9 +389,7 @@ function PracticeShelf() {
   return (
 
         <section aria-label="מדף תרגול" className={styles.shelf}>
-          <div className={styles.shelfTitle} style={{ fontSize: "12px", color: "var(--dim)", marginBottom: "10px" }}>
-            מדף תרגול · כלים אחים
-          </div>
+          <div className={styles.shelfTitle}>כלים נוספים</div>
           <div className={styles.shelfGrid}>
             <a
               href="https://ozar-sigma.vercel.app"
@@ -453,8 +397,8 @@ function PracticeShelf() {
               rel="noreferrer"
               className={styles.shelfCard}
             >
-              <span style={{ fontSize: "16px", fontWeight: 700, color: "var(--ink)" }}>
-                אוצר ↗
+              <span style={{ fontSize: "15px", fontWeight: 600, color: "var(--ink)" }}>
+                אוצר
               </span>
               <span dir="ltr" className={styles.shelfUrl} style={{ fontSize: "12px", color: "var(--dim)", textAlign: "right" }}>
                 ozar-sigma.vercel.app
@@ -466,8 +410,8 @@ function PracticeShelf() {
               rel="noreferrer"
               className={styles.shelfCard}
             >
-              <span style={{ fontSize: "16px", fontWeight: 700, color: "var(--ink)" }}>
-                מעריך ↗
+              <span style={{ fontSize: "15px", fontWeight: 600, color: "var(--ink)" }}>
+                מעריך
               </span>
               <span dir="ltr" className={styles.shelfUrl} style={{ fontSize: "12px", color: "var(--dim)", textAlign: "right" }}>
                 maarich.vercel.app

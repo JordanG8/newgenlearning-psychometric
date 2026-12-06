@@ -336,7 +336,7 @@ export function ProfileClient({
               <div style={{ padding: "20px", fontSize: "14px", color: "var(--dim)" }}>
                 עדיין אין סימולציות שהושלמו.{" "}
                 <Link href="/exam/new" style={{ color: "var(--accent-soft)" }}>
-                  בנו את הסימולציה הראשונה ←
+                  בנו את הסימולציה הראשונה
                 </Link>
               </div>
             )}
@@ -548,7 +548,7 @@ export function ProfileClient({
                 textAlign: "center",
               }}
             >
-              שיעור 5 דק׳: {activeAxis.recommendedLessonTitle} ←
+              שיעור 5 דק׳: {activeAxis.recommendedLessonTitle}
             </Link>
           </aside>
         </>

@@ -4,9 +4,7 @@
   z-index: 30;
   width: 100%;
   border-bottom: 1px solid var(--line);
-  background: rgba(11, 19, 48, 0.82);
-  backdrop-filter: saturate(140%) blur(12px);
-  -webkit-backdrop-filter: saturate(140%) blur(12px);
+  background: var(--background);
 }
 
 .inner {
@@ -34,13 +32,10 @@
 }
 
 .badge {
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--accent-soft);
-  background: var(--accent-wash);
-  border: 1px solid var(--accent-line);
-  padding: 2px 9px;
-  border-radius: 4px;
+  font-size: 13px;
+  color: var(--dim);
+  padding-inline-start: 10px;
+  border-inline-start: 1px solid var(--line);
 }
 
 .nav {
@@ -99,8 +94,7 @@
 
 .tabActive {
   color: var(--ink);
-  background: var(--accent-wash);
-  border-color: var(--accent-line);
+  background: var(--surface-raised);
 }
 
 .accountWrap {
@@ -128,11 +122,11 @@
   width: 34px;
   height: 34px;
   border-radius: 4px;
-  background: linear-gradient(135deg, var(--brand-blue-bright), var(--brand-blue-deep));
-  color: var(--on-accent);
+  background: var(--surface-raised);
+  color: var(--ink);
   display: grid;
   place-items: center;
-  font-weight: 700;
+  font-weight: 600;
   font-size: 14px;
 }
 
@@ -216,10 +210,8 @@
     justify-content: space-around;
     gap: 0;
     padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
-    background: rgba(11, 19, 48, 0.94);
+    background: var(--background);
     border-top: 1px solid var(--line);
-    backdrop-filter: saturate(140%) blur(12px);
-    -webkit-backdrop-filter: saturate(140%) blur(12px);
   }
   .tab {
     width: auto;

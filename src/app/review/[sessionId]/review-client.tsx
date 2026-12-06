@@ -825,7 +825,7 @@ export function ReviewClient({ sessionId }: { sessionId: string }) {
                     fontWeight: 700,
                   }}
                 >
-                  לשיעור כתיבה מומלץ ←
+                  לשיעור כתיבה מומלץ
                 </Link>
               </>
             )}
@@ -838,9 +838,9 @@ export function ReviewClient({ sessionId }: { sessionId: string }) {
         <section
           aria-label="המלצה"
           style={{
-            background: "linear-gradient(120deg, var(--brand-blue) 0%, var(--brand-blue-deep) 100%)",
-            color: "var(--on-accent)",
-            boxShadow: "0 18px 40px -20px rgba(36, 87, 243, 0.75)",
+            background: "var(--surface)",
+            border: "1px solid var(--line)",
+            color: "var(--ink)",
             borderRadius: "4px",
             padding: "20px 24px",
             display: "flex",
@@ -865,13 +865,13 @@ export function ReviewClient({ sessionId }: { sessionId: string }) {
               minHeight: "52px",
               padding: "0 24px",
               borderRadius: "4px",
-              background: "var(--on-accent)",
-              color: "var(--brand-blue-deep)",
+              background: "var(--accent-fill)",
+              color: "var(--on-accent)",
               fontSize: "16px",
-              fontWeight: 700,
+              fontWeight: 600,
             }}
           >
-            לשיעור של 5 דק׳ ←
+            לשיעור
           </Link>
         </section>
       )}

@@ -499,7 +499,7 @@ export function ConfiguratorClient({
           fontWeight: 700,
         }}
       >
-        {busy ? "מרכיב סימולציה…" : "התחלת בחינה ←"}
+        {busy ? "מרכיב סימולציה…" : "התחלת בחינה"}
       </button>
     </main>
   );

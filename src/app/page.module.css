@@ -64,9 +64,8 @@
 }
 
 .card {
-  background: linear-gradient(180deg, var(--surface) 0%, var(--surface-alt) 100%);
+  background: var(--surface);
   border: 1px solid var(--line);
-  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.03) inset, 0 18px 40px -28px rgba(0, 0, 0, 0.8);
   border-radius: 4px;
   padding: 20px 22px;
 }
@@ -79,24 +78,6 @@
   flex-wrap: wrap;
 }
 
-.splitPill {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--soft);
-  border: 1px solid var(--line);
-  border-radius: 4px;
-  padding: 4px 12px;
-}
-
-.dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 4px;
-}
-
 .scoreRow {
   display: flex;
   align-items: baseline;
@@ -105,10 +86,10 @@
 }
 
 .scoreHero {
-  font-size: clamp(56px, 9vh, 80px);
+  font-size: clamp(48px, 7vh, 64px);
   font-weight: 700;
-  line-height: 0.95;
-  letter-spacing: -0.035em;
+  line-height: 1;
+  letter-spacing: -0.02em;
 }
 
 .domainGrid {
@@ -155,7 +136,6 @@
   right: 60%;
   width: 20%;
   background: var(--correct-band);
-  border: 1px solid var(--correct-line);
   border-radius: 4px;
 }
 
@@ -172,8 +152,7 @@
   font-size: 13px;
   font-weight: 700;
   padding: 3px 10px;
-  border-radius: 4px;
-  animation: flowRing 1.8s ease-out infinite;
+  border-radius: 2px;
 }
 
 .leakRow {
@@ -188,24 +167,20 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  min-height: 52px;
+  min-height: 48px;
   flex-shrink: 0;
   border-radius: 4px;
   background: var(--accent-fill);
   color: var(--on-accent);
-  box-shadow: 0 10px 30px -12px rgba(36, 87, 243, 0.7);
-  font-size: 17px;
-  font-weight: 700;
-  transition: background 150ms var(--ease), transform 120ms var(--ease);
+  font-size: 16px;
+  font-weight: 600;
+  transition: background 150ms var(--ease);
 }
 
 .primaryCta:hover {
   background: var(--accent-fill-hover);
 }
 
-.primaryCta:active {
-  transform: scale(0.985);
-}
 
 .subLinks {
   display: flex;
@@ -243,7 +218,24 @@
 }
 
 .shelfCard:hover {
-  border-color: var(--accent-line);
+  border-color: var(--faint);
+}
+
+.shelfTitle {
+  font-size: 12px;
+  color: var(--dim);
+  margin-bottom: 8px;
+}
+
+.leakLink {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--accent-soft);
+  white-space: nowrap;
+}
+
+.leakLink:hover {
+  text-decoration: underline;
 }
 
 /* Phones: tighten everything so the home screen still fits one screen */
@@ -272,7 +264,6 @@
   .flowTrack {
     margin: 18px 0 6px;
   }
-  .splitPill,
   .ladderNote,
   .flowInsight,
   .leakDetail,
