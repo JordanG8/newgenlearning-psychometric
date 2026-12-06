@@ -302,7 +302,7 @@ export function ExamRunnerClient({ sessionId }: { sessionId: string }) {
             onClick={() => router.push("/exam/new")}
             style={{
               padding: "10px 20px",
-              borderRadius: "999px",
+              borderRadius: "4px",
               border: "1px solid var(--line)",
               background: "var(--surface)",
             }}
@@ -369,7 +369,7 @@ export function ExamRunnerClient({ sessionId }: { sessionId: string }) {
               style={{
                 display: "flex",
                 border: "1px solid var(--line)",
-                borderRadius: "999px",
+                borderRadius: "4px",
                 padding: "3px",
                 gap: "3px",
                 marginInlineStart: "auto",
@@ -385,7 +385,7 @@ export function ExamRunnerClient({ sessionId }: { sessionId: string }) {
                   onClick={() => setEssayFullMode(m.full)}
                   style={{
                     minHeight: "36px",
-                    borderRadius: "999px",
+                    borderRadius: "4px",
                     border: 0,
                     background: essayFullMode === m.full ? "var(--verbal)" : "transparent",
                     color: essayFullMode === m.full ? "var(--background)" : "var(--dim)",
@@ -405,7 +405,7 @@ export function ExamRunnerClient({ sessionId }: { sessionId: string }) {
                 alignItems: "center",
                 gap: "8px",
                 border: "1px solid var(--line)",
-                borderRadius: "999px",
+                borderRadius: "4px",
                 padding: "6px 14px",
               }}
             >
@@ -424,7 +424,7 @@ export function ExamRunnerClient({ sessionId }: { sessionId: string }) {
                 color: "var(--on-accent)",
                 background: "var(--accent-fill)",
                 border: 0,
-                borderRadius: "999px",
+                borderRadius: "4px",
                 padding: "10px 18px",
               }}
             >
@@ -462,7 +462,7 @@ export function ExamRunnerClient({ sessionId }: { sessionId: string }) {
               style={{
                 background: "var(--surface)",
                 border: "1px solid var(--line)",
-                borderRadius: "1.25rem",
+                borderRadius: "4px",
                 padding: "22px",
               }}
             >
@@ -483,7 +483,7 @@ export function ExamRunnerClient({ sessionId }: { sessionId: string }) {
             <div
               style={{
                 border: "1px solid var(--line)",
-                borderRadius: "1.25rem",
+                borderRadius: "4px",
                 padding: "18px 22px",
                 fontSize: "14px",
                 lineHeight: 1.7,
@@ -520,7 +520,7 @@ export function ExamRunnerClient({ sessionId }: { sessionId: string }) {
                 resize: "vertical",
                 background: "var(--surface)",
                 border: "1px solid var(--line)",
-                borderRadius: "1.25rem",
+                borderRadius: "4px",
                 color: "var(--ink)",
                 fontSize: "17px",
                 lineHeight: 2,
@@ -534,7 +534,7 @@ export function ExamRunnerClient({ sessionId }: { sessionId: string }) {
             <div
               style={{
                 border: "1px solid var(--line)",
-                borderRadius: "1rem",
+                borderRadius: "4px",
                 padding: "14px 18px",
               }}
             >
@@ -560,7 +560,7 @@ export function ExamRunnerClient({ sessionId }: { sessionId: string }) {
                 style={{
                   position: "relative",
                   height: "8px",
-                  borderRadius: "999px",
+                  borderRadius: "4px",
                   background: "var(--line)",
                 }}
               >
@@ -572,7 +572,7 @@ export function ExamRunnerClient({ sessionId }: { sessionId: string }) {
                     right: `${(minLines / scale) * 100}%`,
                     width: `${((maxLines - minLines) / scale) * 100}%`,
                     background: "var(--correct-band)",
-                    borderRadius: "999px",
+                    borderRadius: "4px",
                   }}
                 />
                 <div
@@ -583,7 +583,7 @@ export function ExamRunnerClient({ sessionId }: { sessionId: string }) {
                     right: 0,
                     width: `${Math.min((lines / scale) * 100, 100)}%`,
                     background: lineColor,
-                    borderRadius: "999px",
+                    borderRadius: "4px",
                     transition: "width 180ms var(--ease)",
                   }}
                 />
@@ -654,7 +654,7 @@ export function ExamRunnerClient({ sessionId }: { sessionId: string }) {
                   style={{
                     width: "30px",
                     height: "30px",
-                    borderRadius: "8px",
+                    borderRadius: "4px",
                     border: `1px solid ${isCur ? accent : isDone ? accentDeep : "var(--line)"}`,
                     background: isCur ? accent : isDone ? accentWash : "transparent",
                     color: isCur ? accentInk : isDone ? accentSoft : "var(--dim)",
@@ -673,7 +673,7 @@ export function ExamRunnerClient({ sessionId }: { sessionId: string }) {
                         left: "-3px",
                         width: "8px",
                         height: "8px",
-                        borderRadius: "9px",
+                        borderRadius: "4px",
                         background: "var(--partial)",
                         border: "2px solid var(--background)",
                       }}
@@ -690,7 +690,7 @@ export function ExamRunnerClient({ sessionId }: { sessionId: string }) {
               alignItems: "center",
               gap: "8px",
               border: "1px solid var(--line)",
-              borderRadius: "999px",
+              borderRadius: "4px",
               padding: "6px 14px",
             }}
           >
@@ -729,7 +729,7 @@ export function ExamRunnerClient({ sessionId }: { sessionId: string }) {
               color: "var(--soft)",
               background: "transparent",
               border: "1px solid var(--line)",
-              borderRadius: "999px",
+              borderRadius: "4px",
               padding: "10px 16px",
             }}
           >
@@ -763,7 +763,7 @@ export function ExamRunnerClient({ sessionId }: { sessionId: string }) {
                 minWidth: 0,
                 background: "var(--surface-alt)",
                 border: "1px solid var(--line)",
-                borderRadius: "1.25rem",
+                borderRadius: "4px",
                 padding: "20px",
               }}
             >
@@ -832,7 +832,7 @@ export function ExamRunnerClient({ sessionId }: { sessionId: string }) {
                   color: accentSoft,
                   background: accentWash,
                   border: `1px solid ${accentDeep}`,
-                  borderRadius: "999px",
+                  borderRadius: "4px",
                   padding: "3px 10px",
                 }}
               >
@@ -883,7 +883,7 @@ export function ExamRunnerClient({ sessionId }: { sessionId: string }) {
                       onClick={() => selectOption(num)}
                       style={{
                         minHeight: "68px",
-                        borderRadius: "1rem",
+                        borderRadius: "4px",
                         border: `1px solid ${on ? accent : "var(--line)"}`,
                         background: on ? accentWash : "var(--surface)",
                         color: "var(--ink)",
@@ -899,7 +899,7 @@ export function ExamRunnerClient({ sessionId }: { sessionId: string }) {
                         style={{
                           width: "30px",
                           height: "30px",
-                          borderRadius: "9px",
+                          borderRadius: "4px",
                           border: `1px solid ${on ? accent : "var(--line)"}`,
                           background: on ? accent : "transparent",
                           color: on ? accentInk : "var(--dim)",
@@ -941,7 +941,7 @@ export function ExamRunnerClient({ sessionId }: { sessionId: string }) {
                   display: "flex",
                   alignItems: "center",
                   gap: "8px",
-                  borderRadius: "999px",
+                  borderRadius: "4px",
                   border: `1px solid ${flags[activeItem.questionId] ? "var(--partial)" : "var(--line)"}`,
                   background: "transparent",
                   color: flags[activeItem.questionId] ? "var(--partial)" : "var(--soft)",
@@ -975,7 +975,7 @@ export function ExamRunnerClient({ sessionId }: { sessionId: string }) {
                 onClick={() => goToQuestion(questionPos - 1)}
                 style={{
                   minHeight: "44px",
-                  borderRadius: "999px",
+                  borderRadius: "4px",
                   border: "1px solid var(--line)",
                   background: "transparent",
                   color: questionPos === 0 ? "var(--faint)" : "var(--soft)",
@@ -993,7 +993,7 @@ export function ExamRunnerClient({ sessionId }: { sessionId: string }) {
                   onClick={() => goToQuestion(questionPos + 1)}
                   style={{
                     minHeight: "44px",
-                    borderRadius: "999px",
+                    borderRadius: "4px",
                     border: 0,
                     background: accent,
                     color: accentInk,
@@ -1011,7 +1011,7 @@ export function ExamRunnerClient({ sessionId }: { sessionId: string }) {
                   onClick={advanceSectionOrSubmit}
                   style={{
                     minHeight: "44px",
-                    borderRadius: "999px",
+                    borderRadius: "4px",
                     border: 0,
                     background: "var(--correct)",
                     color: "var(--background)",

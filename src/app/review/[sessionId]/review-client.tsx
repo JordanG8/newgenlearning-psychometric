@@ -68,28 +68,28 @@ const DIAGNOSIS_META: Record<
   solid: {
     label: "מצוין",
     color: "var(--correct)",
-    radius: "99px",
+    radius: "4px",
     solid: true,
     why: "נכון ובקצב טוב. אין מה לתקן כאן.",
   },
   blunder: {
     label: "מעידה קלה",
     color: "var(--partial)",
-    radius: "99px",
+    radius: "4px",
     solid: true,
     why: "טעות בשאלה בסיסית או החלפת תשובה מהירה. כנראה קריאה חפוזה או מסיח קלאסי.",
   },
   time_sink: {
     label: "בור זמן",
     color: "var(--quant)",
-    radius: "99px",
+    radius: "4px",
     solid: false,
     why: "תשובה נכונה, אבל עלתה כמעט פי 2 מקצב היעד. הזמן הזה יחסר בהמשך הפרק.",
   },
   time_squeeze: {
     label: "לחץ זמן",
     color: "var(--soft)",
-    radius: "99px",
+    radius: "4px",
     solid: false,
     why: "נענתה בחיפזון (פחות מ-10 שנ׳) או בסוף הפרק. הבעיה כאן בניהול הזמן, לא בחומר.",
   },
@@ -224,7 +224,7 @@ export function ReviewClient({ sessionId }: { sessionId: string }) {
             flex: "1 1 260px",
             background: "var(--surface)",
             border: "1px solid var(--line)",
-            borderRadius: "1.25rem",
+            borderRadius: "4px",
             padding: "22px 26px",
           }}
         >
@@ -246,7 +246,7 @@ export function ReviewClient({ sessionId }: { sessionId: string }) {
           style={{
             flex: "1 1 260px",
             border: "1px solid var(--line)",
-            borderRadius: "1.25rem",
+            borderRadius: "4px",
             padding: "22px 26px",
           }}
         >
@@ -263,7 +263,7 @@ export function ReviewClient({ sessionId }: { sessionId: string }) {
             style={{
               display: "flex",
               height: "8px",
-              borderRadius: "999px",
+              borderRadius: "4px",
               overflow: "hidden",
               margin: "12px 0 8px",
               gap: "2px",
@@ -284,7 +284,7 @@ export function ReviewClient({ sessionId }: { sessionId: string }) {
           style={{
             flex: "1 1 260px",
             border: "1px solid var(--line)",
-            borderRadius: "1.25rem",
+            borderRadius: "4px",
             padding: "22px 26px",
           }}
         >
@@ -300,7 +300,7 @@ export function ReviewClient({ sessionId }: { sessionId: string }) {
           <div
             style={{
               height: "8px",
-              borderRadius: "999px",
+              borderRadius: "4px",
               background: "var(--line)",
               margin: "12px 0 8px",
               overflow: "hidden",
@@ -342,7 +342,7 @@ export function ReviewClient({ sessionId }: { sessionId: string }) {
               style={{
                 background: "var(--surface)",
                 border: "1px solid var(--line)",
-                borderRadius: "1.25rem",
+                borderRadius: "4px",
                 padding: "22px 24px",
               }}
             >
@@ -412,7 +412,7 @@ export function ReviewClient({ sessionId }: { sessionId: string }) {
                         gap: "8px",
                         background: on ? "var(--surface-raised)" : "transparent",
                         border: `1px solid ${on ? "var(--faint)" : "transparent"}`,
-                        borderRadius: "10px",
+                        borderRadius: "4px",
                         padding: "6px 0",
                         color: "var(--dim)",
                       }}
@@ -497,7 +497,7 @@ export function ReviewClient({ sessionId }: { sessionId: string }) {
               aria-label="בודק השאלה"
               style={{
                 border: "1px solid var(--line)",
-                borderRadius: "1.25rem",
+                borderRadius: "4px",
                 padding: "22px 24px",
                 display: "grid",
                 gap: "14px",
@@ -515,7 +515,7 @@ export function ReviewClient({ sessionId }: { sessionId: string }) {
                     fontWeight: 700,
                     color: "var(--background)",
                     background: diag.color,
-                    borderRadius: "999px",
+                    borderRadius: "4px",
                     padding: "4px 12px",
                   }}
                 >
@@ -530,7 +530,7 @@ export function ReviewClient({ sessionId }: { sessionId: string }) {
                   gap: "10px",
                 }}
               >
-                <div style={{ border: "1px solid var(--line)", borderRadius: "1rem", padding: "12px 14px" }}>
+                <div style={{ border: "1px solid var(--line)", borderRadius: "4px", padding: "12px 14px" }}>
                   <div style={{ fontSize: "12px", color: "var(--dim)" }}>הבחירה שלך</div>
                   <div
                     style={{
@@ -545,13 +545,13 @@ export function ReviewClient({ sessionId }: { sessionId: string }) {
                     {selected.selectedOption ?? "—"}
                   </div>
                 </div>
-                <div style={{ border: "1px solid var(--line)", borderRadius: "1rem", padding: "12px 14px" }}>
+                <div style={{ border: "1px solid var(--line)", borderRadius: "4px", padding: "12px 14px" }}>
                   <div style={{ fontSize: "12px", color: "var(--dim)" }}>תשובת מאל״ו</div>
                   <div style={{ fontSize: "26px", fontWeight: 700, color: "var(--correct)" }}>
                     {selected.correctOption ?? "—"}
                   </div>
                 </div>
-                <div style={{ border: "1px solid var(--line)", borderRadius: "1rem", padding: "12px 14px" }}>
+                <div style={{ border: "1px solid var(--line)", borderRadius: "4px", padding: "12px 14px" }}>
                   <div style={{ fontSize: "12px", color: "var(--dim)" }}>זמן מול יעד</div>
                   <div style={{ fontSize: "26px", fontWeight: 700 }}>
                     {mmss(selected.timeSpentMs / 1000)}
@@ -570,7 +570,7 @@ export function ReviewClient({ sessionId }: { sessionId: string }) {
                 style={{
                   background: "var(--surface)",
                   border: "1px solid var(--line)",
-                  borderRadius: "1rem",
+                  borderRadius: "4px",
                   padding: "16px 18px",
                   display: "grid",
                   gap: "12px",
@@ -616,7 +616,7 @@ export function ReviewClient({ sessionId }: { sessionId: string }) {
                           key={num}
                           style={{
                             padding: "8px 12px",
-                            borderRadius: "0.75rem",
+                            borderRadius: "4px",
                             border: `1px solid ${
                               isAns
                                 ? "var(--correct)"
@@ -667,7 +667,7 @@ export function ReviewClient({ sessionId }: { sessionId: string }) {
                     placeholder="למשל: לבדוק אם שואלים על זווית פנימית או חיצונית"
                     style={{
                       height: "48px",
-                      borderRadius: "1rem",
+                      borderRadius: "4px",
                       border: "1px solid var(--line)",
                       background: "var(--surface)",
                       color: "var(--ink)",
@@ -681,7 +681,7 @@ export function ReviewClient({ sessionId }: { sessionId: string }) {
                   onClick={() => void saveNote()}
                   style={{
                     height: "48px",
-                    borderRadius: "1rem",
+                    borderRadius: "4px",
                     border: "1px solid var(--line)",
                     background: "var(--surface)",
                     padding: "0 16px",
@@ -703,7 +703,7 @@ export function ReviewClient({ sessionId }: { sessionId: string }) {
                   justifyContent: "center",
                   gap: "8px",
                   minHeight: "52px",
-                  borderRadius: "999px",
+                  borderRadius: "4px",
                   border: "1px solid var(--ink)",
                   color: "var(--ink)",
                   fontSize: "16px",
@@ -724,7 +724,7 @@ export function ReviewClient({ sessionId }: { sessionId: string }) {
               minWidth: 0,
               background: "var(--surface)",
               border: "1px solid var(--line)",
-              borderRadius: "1.25rem",
+              borderRadius: "4px",
               padding: "22px 24px",
             }}
           >
@@ -818,7 +818,7 @@ export function ReviewClient({ sessionId }: { sessionId: string }) {
                     justifyContent: "center",
                     alignItems: "center",
                     minHeight: "48px",
-                    borderRadius: "999px",
+                    borderRadius: "4px",
                     border: "1px solid var(--verbal-line)",
                     color: "var(--verbal)",
                     fontSize: "14px",
@@ -841,7 +841,7 @@ export function ReviewClient({ sessionId }: { sessionId: string }) {
             background: "linear-gradient(120deg, var(--brand-blue) 0%, var(--brand-blue-deep) 100%)",
             color: "var(--on-accent)",
             boxShadow: "0 18px 40px -20px rgba(36, 87, 243, 0.75)",
-            borderRadius: "1.25rem",
+            borderRadius: "4px",
             padding: "20px 24px",
             display: "flex",
             alignItems: "center",
@@ -864,7 +864,7 @@ export function ReviewClient({ sessionId }: { sessionId: string }) {
               alignItems: "center",
               minHeight: "52px",
               padding: "0 24px",
-              borderRadius: "999px",
+              borderRadius: "4px",
               background: "var(--on-accent)",
               color: "var(--brand-blue-deep)",
               fontSize: "16px",

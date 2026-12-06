@@ -134,7 +134,7 @@ export function SignInClient({ authConfigured }: { authConfigured: boolean }) {
                 background: "var(--accent-wash)",
                 border: "1px solid var(--accent-line)",
                 padding: "3px 10px",
-                borderRadius: "999px",
+                borderRadius: "4px",
               }}
             >
               פסיכומטרי
@@ -157,7 +157,7 @@ export function SignInClient({ authConfigured }: { authConfigured: boolean }) {
             style={{
               border: "1px solid var(--line)",
               background: "var(--surface)",
-              borderRadius: "1rem",
+              borderRadius: "4px",
               padding: "16px",
               color: "var(--dim)",
               textAlign: "center",
@@ -186,7 +186,7 @@ export function SignInClient({ authConfigured }: { authConfigured: boolean }) {
               }
               style={{
                 height: "56px",
-                borderRadius: "999px",
+                borderRadius: "4px",
                 border: 0,
                 background: "var(--accent-fill)",
                 color: "var(--on-accent)",
@@ -235,7 +235,7 @@ export function SignInClient({ authConfigured }: { authConfigured: boolean }) {
                 display: "grid",
                 gridTemplateColumns: "repeat(3, minmax(0, 1fr))",
                 border: "1px solid var(--line)",
-                borderRadius: "999px",
+                borderRadius: "4px",
                 padding: "4px",
                 gap: "4px",
               }}
@@ -255,7 +255,7 @@ export function SignInClient({ authConfigured }: { authConfigured: boolean }) {
                     }}
                     style={{
                       minHeight: "44px",
-                      borderRadius: "999px",
+                      borderRadius: "4px",
                       border: `1px solid ${on ? "var(--line)" : "transparent"}`,
                       background: on ? "var(--surface)" : "transparent",
                       color: on ? "var(--ink)" : "var(--dim)",
@@ -291,7 +291,7 @@ export function SignInClient({ authConfigured }: { authConfigured: boolean }) {
                     onChange={(e) => setName(e.target.value)}
                     style={{
                       height: "56px",
-                      borderRadius: "1rem",
+                      borderRadius: "4px",
                       border: "1px solid var(--line)",
                       background: "var(--surface)",
                       color: "var(--ink)",
@@ -321,7 +321,7 @@ export function SignInClient({ authConfigured }: { authConfigured: boolean }) {
                   onChange={(e) => setEmail(e.target.value)}
                   style={{
                     height: "56px",
-                    borderRadius: "1rem",
+                    borderRadius: "4px",
                     border: "1px solid var(--line)",
                     background: "var(--surface)",
                     color: "var(--ink)",
@@ -353,7 +353,7 @@ export function SignInClient({ authConfigured }: { authConfigured: boolean }) {
                     onChange={(e) => setPassword(e.target.value)}
                     style={{
                       height: "56px",
-                      borderRadius: "1rem",
+                      borderRadius: "4px",
                       border: "1px solid var(--line)",
                       background: "var(--surface)",
                       color: "var(--ink)",
@@ -386,7 +386,7 @@ export function SignInClient({ authConfigured }: { authConfigured: boolean }) {
                     onChange={(e) => setConfirmPassword(e.target.value)}
                     style={{
                       height: "56px",
-                      borderRadius: "1rem",
+                      borderRadius: "4px",
                       border: "1px solid var(--line)",
                       background: "var(--surface)",
                       color: "var(--ink)",
@@ -403,7 +403,7 @@ export function SignInClient({ authConfigured }: { authConfigured: boolean }) {
                 disabled={busy}
                 style={{
                   height: "56px",
-                  borderRadius: "999px",
+                  borderRadius: "4px",
                   border: "1px solid var(--ink)",
                   background: "transparent",
                   color: "var(--ink)",
@@ -421,7 +421,7 @@ export function SignInClient({ authConfigured }: { authConfigured: boolean }) {
                 style={{
                   border: "1px solid var(--correct-line)",
                   background: "var(--correct-wash)",
-                  borderRadius: "1rem",
+                  borderRadius: "4px",
                   padding: "14px 16px",
                   display: "flex",
                   gap: "12px",
@@ -453,7 +453,7 @@ export function SignInClient({ authConfigured }: { authConfigured: boolean }) {
                 style={{
                   border: "1px solid var(--wrong-line)",
                   background: "var(--wrong-wash)",
-                  borderRadius: "1rem",
+                  borderRadius: "4px",
                   padding: "14px 16px",
                   fontSize: "14px",
                   color: "var(--wrong)",

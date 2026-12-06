@@ -43,7 +43,7 @@ async function SetupStatus() {
       <section
         style={{
           padding: "1.125rem",
-          borderRadius: "1rem",
+          borderRadius: "4px",
           background: "var(--surface)",
           border: "1px solid var(--line)",
           display: "grid",

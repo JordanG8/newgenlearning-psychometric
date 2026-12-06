@@ -82,7 +82,7 @@ export function SignInCheck({
       <section
         style={{
           padding: "1.125rem",
-          borderRadius: "1rem",
+          borderRadius: "4px",
           background: "var(--surface)",
           border: "1px solid var(--line)",
         }}
@@ -99,7 +99,7 @@ export function SignInCheck({
       <section
         style={{
           padding: "1.125rem",
-          borderRadius: "1rem",
+          borderRadius: "4px",
           background: "var(--surface)",
           border: "1px solid var(--line)",
           display: "grid",
@@ -123,7 +123,7 @@ export function SignInCheck({
           }
           style={{
             minHeight: "2.75rem",
-            borderRadius: "0.75rem",
+            borderRadius: "4px",
             border: "1px solid var(--line)",
             background: "transparent",
           }}
@@ -138,7 +138,7 @@ export function SignInCheck({
     <section
       style={{
         padding: "1.125rem",
-        borderRadius: "1rem",
+        borderRadius: "4px",
         background: "var(--surface)",
         border: "1px solid var(--line)",
         display: "grid",
@@ -159,7 +159,7 @@ export function SignInCheck({
         }
         style={{
           minHeight: "3rem",
-          borderRadius: "0.875rem",
+          borderRadius: "4px",
           border: 0,
           background: "var(--accent-fill)",
           color: "var(--on-accent)",
@@ -176,7 +176,7 @@ export function SignInCheck({
           style={{
             flex: 1,
             padding: "0.5rem",
-            borderRadius: "0.625rem",
+            borderRadius: "4px",
             border: "1px solid var(--line)",
             background: mode === "sign-in" ? "var(--line)" : "transparent",
           }}
@@ -189,7 +189,7 @@ export function SignInCheck({
           style={{
             flex: 1,
             padding: "0.5rem",
-            borderRadius: "0.625rem",
+            borderRadius: "4px",
             border: "1px solid var(--line)",
             background: mode === "sign-up" ? "var(--line)" : "transparent",
           }}
@@ -202,7 +202,7 @@ export function SignInCheck({
           style={{
             flex: 1,
             padding: "0.5rem",
-            borderRadius: "0.625rem",
+            borderRadius: "4px",
             border: "1px solid var(--line)",
             background: mode === "forgot" ? "var(--line)" : "transparent",
           }}
@@ -222,7 +222,7 @@ export function SignInCheck({
               style={{
                 minHeight: "2.75rem",
                 paddingInline: "0.75rem",
-                borderRadius: "0.75rem",
+                borderRadius: "4px",
                 border: "1px solid var(--line)",
                 background: "var(--background)",
               }}
@@ -241,7 +241,7 @@ export function SignInCheck({
             style={{
               minHeight: "2.75rem",
               paddingInline: "0.75rem",
-              borderRadius: "0.75rem",
+              borderRadius: "4px",
               border: "1px solid var(--line)",
               background: "var(--background)",
             }}
@@ -261,7 +261,7 @@ export function SignInCheck({
               style={{
                 minHeight: "2.75rem",
                 paddingInline: "0.75rem",
-                borderRadius: "0.75rem",
+                borderRadius: "4px",
                 border: "1px solid var(--line)",
                 background: "var(--background)",
               }}
@@ -274,7 +274,7 @@ export function SignInCheck({
           disabled={busy}
           style={{
             minHeight: "3rem",
-            borderRadius: "0.875rem",
+            borderRadius: "4px",
             border: "1px solid var(--line)",
             background: "transparent",
             fontWeight: 700,

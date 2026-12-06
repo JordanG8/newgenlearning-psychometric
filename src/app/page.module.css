@@ -1,24 +1,74 @@
+/* The home screen fits in one viewport: top bar + main fill 100dvh exactly. */
 .page {
-  min-height: 100vh;
+  height: calc(100dvh - var(--bottom-nav, 0px));
+  display: flex;
+  flex-direction: column;
   background: var(--background);
   color: var(--ink);
+  overflow: hidden;
 }
 
 .main {
-  max-width: 34rem;
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  max-width: 68rem;
   margin: 0 auto;
-  padding: 40px 20px 72px;
+  padding: 20px 24px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 16px;
+  overflow-y: auto;
+}
+
+/* Signed-out / no-data: one centered column */
+.mainIntro {
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 36rem;
+  align-content: center;
+}
+
+.mainIntro .shelf {
+  margin-top: 8px;
+}
+
+.colMain,
+.colSide {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 12px;
+  min-height: 0;
+}
+
+.leaksCard {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+@media (max-width: 900px) {
+  .main {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 34rem;
+    padding: 12px 16px;
+    gap: 12px;
+  }
+  .colMain,
+  .colSide {
+    min-height: auto;
+  }
+  .leaksCard {
+    flex: none;
+    overflow: visible;
+  }
 }
 
 .card {
   background: linear-gradient(180deg, var(--surface) 0%, var(--surface-alt) 100%);
   border: 1px solid var(--line);
   box-shadow: 0 1px 0 rgba(255, 255, 255, 0.03) inset, 0 18px 40px -28px rgba(0, 0, 0, 0.8);
-  border-radius: 1.25rem;
-  padding: 28px;
+  border-radius: 4px;
+  padding: 20px 22px;
 }
 
 .cardHead {
@@ -37,25 +87,25 @@
   font-weight: 600;
   color: var(--soft);
   border: 1px solid var(--line);
-  border-radius: 999px;
+  border-radius: 4px;
   padding: 4px 12px;
 }
 
 .dot {
   width: 8px;
   height: 8px;
-  border-radius: 99px;
+  border-radius: 4px;
 }
 
 .scoreRow {
   display: flex;
   align-items: baseline;
   gap: 10px;
-  margin-top: 14px;
+  margin-top: 8px;
 }
 
 .scoreHero {
-  font-size: 92px;
+  font-size: clamp(56px, 9vh, 80px);
   font-weight: 700;
   line-height: 0.95;
   letter-spacing: -0.035em;
@@ -65,12 +115,12 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
-  margin-top: 20px;
+  margin-top: 14px;
 }
 
 .domainTile {
   border: 1px solid var(--line);
-  border-radius: 1rem;
+  border-radius: 4px;
   padding: 12px 14px;
   display: flex;
   justify-content: space-between;
@@ -92,9 +142,9 @@
 
 .flowTrack {
   position: relative;
-  margin: 30px 0 10px;
+  margin: 24px 0 8px;
   height: 12px;
-  border-radius: 999px;
+  border-radius: 4px;
   background: var(--line);
 }
 
@@ -106,7 +156,7 @@
   width: 20%;
   background: var(--correct-band);
   border: 1px solid var(--correct-line);
-  border-radius: 999px;
+  border-radius: 4px;
 }
 
 .flowMarkerWrap {
@@ -122,15 +172,15 @@
   font-size: 13px;
   font-weight: 700;
   padding: 3px 10px;
-  border-radius: 999px;
+  border-radius: 4px;
   animation: flowRing 1.8s ease-out infinite;
 }
 
 .leakRow {
   display: flex;
   align-items: center;
-  gap: 14px;
-  padding: 16px 0;
+  gap: 12px;
+  padding: 10px 0;
   border-top: 1px solid var(--line);
 }
 
@@ -138,12 +188,13 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  height: 60px;
-  border-radius: 999px;
+  min-height: 52px;
+  flex-shrink: 0;
+  border-radius: 4px;
   background: var(--accent-fill);
   color: var(--on-accent);
   box-shadow: 0 10px 30px -12px rgba(36, 87, 243, 0.7);
-  font-size: 18px;
+  font-size: 17px;
   font-weight: 700;
   transition: background 150ms var(--ease), transform 120ms var(--ease);
 }
@@ -159,7 +210,8 @@
 .subLinks {
   display: flex;
   justify-content: center;
-  gap: 24px;
+  flex-wrap: wrap;
+  gap: 6px 20px;
   font-size: 14px;
   color: var(--soft);
 }
@@ -169,9 +221,9 @@
 }
 
 .shelf {
-  margin-top: 20px;
+  margin-top: auto;
   border-top: 1px solid var(--line);
-  padding-top: 20px;
+  padding-top: 12px;
 }
 
 .shelfGrid {
@@ -182,8 +234,8 @@
 
 .shelfCard {
   border: 1px solid var(--line);
-  border-radius: 1rem;
-  padding: 14px 16px;
+  border-radius: 4px;
+  padding: 10px 14px;
   display: flex;
   flex-direction: column;
   gap: 2px;
@@ -192,4 +244,60 @@
 
 .shelfCard:hover {
   border-color: var(--accent-line);
+}
+
+/* Phones: tighten everything so the home screen still fits one screen */
+@media (max-width: 640px) {
+  .main {
+    padding: 10px 12px;
+    gap: 10px;
+  }
+  .colMain,
+  .colSide {
+    gap: 10px;
+  }
+  .card {
+    padding: 14px 16px !important;
+  }
+  .scoreHero {
+    font-size: 52px;
+  }
+  .domainGrid {
+    margin-top: 10px;
+    gap: 8px;
+  }
+  .domainTile {
+    padding: 8px 12px;
+  }
+  .flowTrack {
+    margin: 18px 0 6px;
+  }
+  .splitPill,
+  .ladderNote,
+  .flowInsight,
+  .leakDetail,
+  .leaksSub,
+  .shelfUrl,
+  .shelfTitle {
+    display: none;
+  }
+  .leakRow {
+    padding: 8px 0;
+  }
+  .leakRow:nth-of-type(n + 2) {
+    display: none;
+  }
+  .primaryCta {
+    min-height: 48px;
+    font-size: 16px;
+  }
+  .shelf {
+    padding-top: 8px;
+  }
+  .shelfGrid {
+    gap: 8px;
+  }
+  .shelfCard {
+    padding: 8px 12px;
+  }
 }

@@ -156,6 +156,16 @@ button:disabled {
   }
 }
 
+/* Phones: the main nav is a fixed bottom tab bar (see TopBar.module.css) */
+@media (max-width: 640px) {
+  :root {
+    --bottom-nav: calc(65px + env(safe-area-inset-bottom));
+  }
+  body:has(nav[data-bottom-nav]) {
+    padding-bottom: var(--bottom-nav);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

@@ -23,6 +23,16 @@ async function HomeContent() {
     ? Math.max(4, Math.min(96, analytics.flow.accuracyPct))
     : 70;
 
+  const cta = (
+    <HomeCta
+      user={Boolean(user)}
+      latestSessionId={analytics?.latestSessionId ?? null}
+      latestDateLabel={analytics?.latestDateLabel ?? null}
+    />
+  );
+  const shelf = <PracticeShelf />;
+  const hasDashboard = Boolean(user && analytics?.hasData && score !== null);
+
   return (
     <div className={styles.page}>
       <TopBar
@@ -30,9 +40,10 @@ async function HomeContent() {
         user={user ? { name: user.name, email: user.email } : null}
       />
 
-      <main className={styles.main}>
+      <main className={`${styles.main} ${hasDashboard ? "" : styles.mainIntro}`}>
         {user && analytics?.hasData && score !== null ? (
           <>
+            <div className={styles.colMain}>
             <section aria-label="ציון ומוכנות" className={styles.card}>
               <div className={styles.cardHead}>
                 <span style={{ fontSize: "13px", color: "var(--dim)" }}>
@@ -107,7 +118,7 @@ async function HomeContent() {
                 </div>
               </div>
 
-              <div style={{ marginTop: "22px" }}>
+              <div style={{ marginTop: "16px" }}>
                 <div
                   style={{
                     display: "flex",
@@ -156,6 +167,7 @@ async function HomeContent() {
                   })}
                 </div>
                 <p
+                  className={styles.ladderNote}
                   style={{
                     margin: "8px 0 0",
                     fontSize: "13px",
@@ -168,11 +180,14 @@ async function HomeContent() {
                 </p>
               </div>
             </section>
+            {cta}
+            </div>
 
+            <div className={styles.colSide}>
             <section
               aria-label="אזור הזרימה"
               className={styles.card}
-              style={{ padding: "24px 28px" }}
+              style={{ padding: "18px 22px" }}
             >
               <div
                 style={{
@@ -234,9 +249,10 @@ async function HomeContent() {
               </div>
 
               <p
+                className={styles.flowInsight}
                 style={{
-                  margin: "16px 0 0",
-                  fontSize: "15px",
+                  margin: "10px 0 0",
+                  fontSize: "14px",
                   lineHeight: 1.6,
                   color: "var(--soft)",
                 }}
@@ -247,13 +263,14 @@ async function HomeContent() {
 
             <section
               aria-label="דליפות נקודות"
-              className={styles.card}
-              style={{ padding: "24px 28px 10px" }}
+              className={`${styles.card} ${styles.leaksCard}`}
+              style={{ padding: "18px 22px 6px" }}
             >
               <h2 style={{ fontSize: "18px", fontWeight: 700 }}>
                 המסלול הכי מהיר ל-+40 נקודות
               </h2>
               <p
+                className={styles.leaksSub}
                 style={{
                   margin: "4px 0 8px",
                   fontSize: "13px",
@@ -264,7 +281,7 @@ async function HomeContent() {
               </p>
 
               {analytics.leaks.length > 0 ? (
-                analytics.leaks.map((leak) => {
+                analytics.leaks.slice(0, 3).map((leak) => {
                   const isQuant = leak.accent === "var(--quant)";
                   return (
                     <div key={leak.rank} className={styles.leakRow}>
@@ -282,6 +299,7 @@ async function HomeContent() {
                           {leak.titleHe}
                         </div>
                         <div
+                          className={styles.leakDetail}
                           style={{
                             fontSize: "13px",
                             color: "var(--dim)",
@@ -308,7 +326,7 @@ async function HomeContent() {
                           color: isQuant ? "var(--quant-soft)" : "var(--verbal)",
                           border: `1px solid ${isQuant ? "var(--quant-deep)" : "var(--verbal-line)"}`,
                           background: isQuant ? "var(--quant-wash)" : "transparent",
-                          borderRadius: "999px",
+                          borderRadius: "4px",
                           padding: "10px 14px",
                           whiteSpace: "nowrap",
                         }}
@@ -331,8 +349,12 @@ async function HomeContent() {
                 </div>
               )}
             </section>
+            {shelf}
+            </div>
           </>
         ) : (
+          <>
+          <div className={styles.colMain}>
           <section className={styles.card}>
             <div className={styles.cardHead}>
               <span style={{ fontSize: "13px", color: "var(--accent-soft)", fontWeight: 700 }}>
@@ -352,7 +374,7 @@ async function HomeContent() {
                 50% כמותי
               </span>
             </div>
-            <h1 style={{ fontSize: "30px", fontWeight: 800, marginTop: "14px", lineHeight: 1.2 }}>
+            <h1 style={{ fontSize: "28px", fontWeight: 800, marginTop: "12px", lineHeight: 1.2 }}>
               אימון שקוף, מדויק ובקצב זרימה
             </h1>
             <p style={{ color: "var(--soft)", marginTop: "10px", fontSize: "16px", lineHeight: 1.65 }}>
@@ -374,8 +396,29 @@ async function HomeContent() {
               </div>
             </div>
           </section>
+          </div>
+          <div className={styles.colSide}>
+            {cta}
+            {shelf}
+          </div>
+          </>
         )}
+      </main>
+    </div>
+  );
+}
 
+function HomeCta({
+  user,
+  latestSessionId,
+  latestDateLabel,
+}: {
+  user: boolean;
+  latestSessionId: string | null;
+  latestDateLabel: string | null;
+}) {
+  return (
+    <>
         <Link
           href={user ? "/exam/new" : "/sign-in"}
           className={styles.primaryCta}
@@ -386,15 +429,21 @@ async function HomeContent() {
         <div className={styles.subLinks}>
           <Link href="/study-hall">חדר לימוד (15 שיעורים)</Link>
           {user && <Link href="/profile">היסטוריית בחינות</Link>}
-          {analytics?.latestSessionId && (
-            <Link href={`/review/${analytics.latestSessionId}`}>
-              תחקור אחרון · {analytics.latestDateLabel}
+          {latestSessionId && (
+            <Link href={`/review/${latestSessionId}`}>
+              תחקור אחרון · {latestDateLabel}
             </Link>
           )}
         </div>
+    </>
+  );
+}
+
+function PracticeShelf() {
+  return (
 
         <section aria-label="מדף תרגול" className={styles.shelf}>
-          <div style={{ fontSize: "12px", color: "var(--dim)", marginBottom: "10px" }}>
+          <div className={styles.shelfTitle} style={{ fontSize: "12px", color: "var(--dim)", marginBottom: "10px" }}>
             מדף תרגול · כלים אחים
           </div>
           <div className={styles.shelfGrid}>
@@ -407,7 +456,7 @@ async function HomeContent() {
               <span style={{ fontSize: "16px", fontWeight: 700, color: "var(--ink)" }}>
                 אוצר ↗
               </span>
-              <span dir="ltr" style={{ fontSize: "12px", color: "var(--dim)", textAlign: "right" }}>
+              <span dir="ltr" className={styles.shelfUrl} style={{ fontSize: "12px", color: "var(--dim)", textAlign: "right" }}>
                 ozar-sigma.vercel.app
               </span>
             </a>
@@ -420,14 +469,12 @@ async function HomeContent() {
               <span style={{ fontSize: "16px", fontWeight: 700, color: "var(--ink)" }}>
                 מעריך ↗
               </span>
-              <span dir="ltr" style={{ fontSize: "12px", color: "var(--dim)", textAlign: "right" }}>
+              <span dir="ltr" className={styles.shelfUrl} style={{ fontSize: "12px", color: "var(--dim)", textAlign: "right" }}>
                 maarich.vercel.app
               </span>
             </a>
           </div>
         </section>
-      </main>
-    </div>
   );
 }
 
