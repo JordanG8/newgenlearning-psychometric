@@ -110,28 +110,29 @@ export function SignInClient({ authConfigured }: { authConfigured: boolean }) {
         <div style={{ textAlign: "center", marginBottom: "12px" }}>
           <Link
             href="/"
+            aria-label="NewGenLearning · דף הבית"
             style={{
               display: "inline-flex",
+              flexDirection: "column",
               alignItems: "center",
-              gap: "10px",
+              gap: "14px",
             }}
           >
-            <span
-              dir="ltr"
-              style={{
-                fontSize: "32px",
-                fontWeight: 800,
-                letterSpacing: "-0.02em",
-              }}
-            >
-              NewGenLearning
-            </span>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/brand/logo-stacked-dark.svg"
+              width={200}
+              height={181}
+              alt="NewGenLearning"
+              style={{ display: "block" }}
+            />
             <span
               style={{
                 fontSize: "13px",
                 fontWeight: 600,
-                color: "var(--verbal)",
-                border: "1px solid #3d3626",
+                color: "var(--accent-soft)",
+                background: "var(--accent-wash)",
+                border: "1px solid var(--accent-line)",
                 padding: "3px 10px",
                 borderRadius: "999px",
               }}
@@ -163,7 +164,7 @@ export function SignInClient({ authConfigured }: { authConfigured: boolean }) {
             }}
           >
             שירות האימות אינו מוגדר בסביבה זו. בדקו את{" "}
-            <Link href="/setup-check" style={{ color: "var(--verbal)" }}>
+            <Link href="/setup-check" style={{ color: "var(--accent-soft)" }}>
               דף בדיקת החיבור
             </Link>
             .
@@ -187,8 +188,8 @@ export function SignInClient({ authConfigured }: { authConfigured: boolean }) {
                 height: "56px",
                 borderRadius: "999px",
                 border: 0,
-                background: "var(--verbal)",
-                color: "var(--background)",
+                background: "var(--accent-fill)",
+                color: "var(--on-accent)",
                 fontSize: "17px",
                 fontWeight: 700,
                 display: "flex",
@@ -418,8 +419,8 @@ export function SignInClient({ authConfigured }: { authConfigured: boolean }) {
               <div
                 role="status"
                 style={{
-                  border: "1px solid rgba(127, 212, 154, 0.4)",
-                  background: "rgba(127, 212, 154, 0.07)",
+                  border: "1px solid var(--correct-line)",
+                  background: "var(--correct-wash)",
                   borderRadius: "1rem",
                   padding: "14px 16px",
                   display: "flex",
@@ -432,7 +433,7 @@ export function SignInClient({ authConfigured }: { authConfigured: boolean }) {
                   height="20"
                   viewBox="0 0 24 24"
                   fill="none"
-                  stroke="#7fd49a"
+                  stroke="var(--correct)"
                   strokeWidth="2"
                   strokeLinecap="round"
                   style={{ flex: "none", marginTop: "2px" }}
@@ -450,8 +451,8 @@ export function SignInClient({ authConfigured }: { authConfigured: boolean }) {
               <div
                 role="alert"
                 style={{
-                  border: "1px solid rgba(232, 115, 90, 0.45)",
-                  background: "rgba(232, 115, 90, 0.08)",
+                  border: "1px solid var(--wrong-line)",
+                  background: "var(--wrong-wash)",
                   borderRadius: "1rem",
                   padding: "14px 16px",
                   fontSize: "14px",

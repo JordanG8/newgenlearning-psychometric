@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { NiteDiagram, Rich } from "@/components/Tex";
+import { BrandLoader } from "@/components/BrandLoader";
 
 interface ClusterData {
   id: string;
@@ -287,9 +288,7 @@ export function ExamRunnerClient({ sessionId }: { sessionId: string }) {
 
   if (loading) {
     return (
-      <div style={{ minHeight: "100vh", display: "grid", placeItems: "center", color: "var(--dim)" }}>
-        טוען את הבחינה…
-      </div>
+      <BrandLoader fullscreen label="טוען את הבחינה…" />
     );
   }
 
@@ -422,8 +421,8 @@ export function ExamRunnerClient({ sessionId }: { sessionId: string }) {
               style={{
                 fontSize: "14px",
                 fontWeight: 700,
-                color: "var(--background)",
-                background: "var(--verbal)",
+                color: "var(--on-accent)",
+                background: "var(--accent-fill)",
                 border: 0,
                 borderRadius: "999px",
                 padding: "10px 18px",
@@ -527,7 +526,7 @@ export function ExamRunnerClient({ sessionId }: { sessionId: string }) {
                 lineHeight: 2,
                 padding: "22px 24px",
                 backgroundImage:
-                  "repeating-linear-gradient(transparent 0 33px, #22221f 33px 34px)",
+                  "repeating-linear-gradient(transparent 0 33px, var(--line-faint) 33px 34px)",
                 backgroundPosition: "0 22px",
               }}
             />
@@ -572,7 +571,7 @@ export function ExamRunnerClient({ sessionId }: { sessionId: string }) {
                     bottom: 0,
                     right: `${(minLines / scale) * 100}%`,
                     width: `${((maxLines - minLines) / scale) * 100}%`,
-                    background: "rgba(127, 212, 154, 0.2)",
+                    background: "var(--correct-band)",
                     borderRadius: "999px",
                   }}
                 />
@@ -599,10 +598,10 @@ export function ExamRunnerClient({ sessionId }: { sessionId: string }) {
   // MULTIPLE-CHOICE EXAM RUNNER (ExamRunner.dc.html + ExamMobile.dc.html)
   const isQuant = activeSection.domain === "quantitative";
   const accent = isQuant ? "var(--quant)" : "var(--verbal)";
-  const accentWash = isQuant ? "var(--quant-wash)" : "#2b2618";
-  const accentDeep = isQuant ? "var(--quant-deep)" : "#3d3626";
+  const accentWash = isQuant ? "var(--quant-wash)" : "var(--verbal-wash)";
+  const accentDeep = isQuant ? "var(--quant-deep)" : "var(--verbal-line)";
   const accentSoft = isQuant ? "var(--quant-soft)" : "var(--verbal)";
-  const accentInk = isQuant ? "#0e1420" : "#111110";
+  const accentInk = isQuant ? "var(--background)" : "var(--background)";
 
   const hasCluster = Boolean(activeItem?.cluster);
 
@@ -701,7 +700,7 @@ export function ExamRunnerClient({ sessionId }: { sessionId: string }) {
               height="16"
               viewBox="0 0 24 24"
               fill="none"
-              stroke={secondsLeft <= 120 ? "#e8735a" : "#8c877c"}
+              stroke={secondsLeft <= 120 ? "var(--wrong)" : "var(--dim)"}
               strokeWidth="2"
               strokeLinecap="round"
             >

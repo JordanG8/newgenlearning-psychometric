@@ -1,22 +1,61 @@
 :root {
   color-scheme: dark;
-  --background: #111110;
-  --surface: #1a1a18;
-  --surface-alt: #161614;
-  --line: #2a2a26;
-  --ink: #eee9df;
-  --soft: #c9c3b8;
-  --dim: #8c877c;
-  --faint: #5a5650;
-  --verbal: #f2c14e;
-  --quant: #7fb0ff;
-  --quant-soft: #a9c9ff;
-  --quant-wash: #1d2636;
-  --quant-deep: #2c3a52;
-  --accent: #f2c14e;
-  --correct: #7fd49a;
-  --partial: #d6b874;
-  --wrong: #e8735a;
+
+  /* NewGenLearning brand palette (see public/brand) */
+  --brand-blue: #2457f3;
+  --brand-blue-deep: #2446b7;
+  --brand-blue-bright: #5583ff;
+  --brand-blue-light: #87adff;
+  --brand-navy: #101b39;
+  --brand-paper: #f4f7ff;
+
+  /* Surfaces: navy, from the brand board */
+  --background: #0b1330;
+  --surface: #121c3e;
+  --surface-alt: #0f1836;
+  --surface-raised: #182450;
+  --surface-hover: #16214a;
+  --line: #24315f;
+  --line-faint: #1a254b;
+  --scrim: rgba(6, 10, 26, 0.66);
+  --paper: var(--brand-paper);
+
+  /* Text */
+  --ink: #f4f7ff;
+  --soft: #c4cdea;
+  --dim: #8d99c2;
+  --faint: #56638f;
+
+  /* Interactive accent: brand blue */
+  --accent: var(--brand-blue-bright);
+  --accent-soft: var(--brand-blue-light);
+  --accent-fill: var(--brand-blue);
+  --accent-fill-hover: #3a6bff;
+  --on-accent: #ffffff;
+  --accent-wash: rgba(85, 131, 255, 0.12);
+  --accent-line: rgba(85, 131, 255, 0.42);
+
+  /* Domains */
+  --verbal: #ffc65c;
+  --verbal-deep: #8f6b26;
+  --verbal-line: rgba(255, 198, 92, 0.32);
+  --verbal-line-strong: rgba(255, 198, 92, 0.5);
+  --verbal-wash: rgba(255, 198, 92, 0.09);
+  --quant: var(--brand-blue-light);
+  --quant-soft: #b3cbff;
+  --quant-wash: #17244f;
+  --quant-deep: #2c3f80;
+
+  /* Feedback */
+  --correct: #5fd69c;
+  --correct-wash: rgba(95, 214, 156, 0.09);
+  --correct-band: rgba(95, 214, 156, 0.2);
+  --correct-line: rgba(95, 214, 156, 0.45);
+  --partial: #e3c070;
+  --wrong: #ff7d6b;
+  --wrong-wash: rgba(255, 125, 107, 0.09);
+  --wrong-line: rgba(255, 125, 107, 0.45);
+
   --ease: cubic-bezier(0.2, 0, 0, 1);
   --column: 34rem;
 }
@@ -34,7 +73,10 @@ body {
 }
 
 body {
-  background: var(--background);
+  background:
+    radial-gradient(60rem 32rem at 50% -12rem, rgba(36, 87, 243, 0.16), transparent 70%),
+    var(--background);
+  background-attachment: fixed;
   color: var(--ink);
   font: 1.0625rem / 1.6 "Assistant Variable", Arial, sans-serif;
   font-variant-numeric: tabular-nums;
@@ -78,8 +120,8 @@ button:disabled {
 }
 
 ::selection {
-  background: var(--accent);
-  color: var(--background);
+  background: var(--accent-fill);
+  color: var(--on-accent);
 }
 
 .math {
@@ -98,10 +140,10 @@ button:disabled {
 
 @keyframes flowRing {
   0% {
-    box-shadow: 0 0 0 0 rgba(127, 212, 154, 0.45);
+    box-shadow: 0 0 0 0 rgba(95, 214, 156, 0.45);
   }
   100% {
-    box-shadow: 0 0 0 10px rgba(127, 212, 154, 0);
+    box-shadow: 0 0 0 10px rgba(95, 214, 156, 0);
   }
 }
 

@@ -50,10 +50,15 @@ export function TopBar({
   return (
     <header className={styles.header}>
       <div className={styles.inner}>
-        <Link href="/" className={styles.brand}>
-          <span dir="ltr" className={styles.wordmark}>
-            NewGenLearning
-          </span>
+        <Link href="/" className={styles.brand} aria-label="NewGenLearning · דף הבית">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/brand/logo-horizontal-dark.svg"
+            width={188}
+            height={28}
+            alt="NewGenLearning"
+            className={styles.logo}
+          />
           <span className={styles.badge}>פסיכומטרי</span>
         </Link>
 

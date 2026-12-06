@@ -65,7 +65,7 @@ export function NiteDiagram({
     <div
       className={className}
       style={{
-        background: "#eee9df",
+        background: "var(--paper)",
         borderRadius: "0.875rem",
         padding: "0.75rem",
         display: "flex",

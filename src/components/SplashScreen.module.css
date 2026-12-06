@@ -1,0 +1,59 @@
+.splash {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(40rem 28rem at 50% 40%, rgba(36, 87, 243, 0.28), transparent 70%),
+    var(--brand-navy);
+  animation: splashOut 420ms var(--ease) 1500ms forwards;
+}
+
+:global(html[data-splash="seen"]) .splash {
+  display: none;
+}
+
+.inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  animation: splashIn 520ms var(--ease) both;
+}
+
+.mark {
+  display: block;
+  filter: drop-shadow(0 16px 36px rgba(36, 87, 243, 0.45));
+}
+
+.wordmark {
+  display: block;
+  width: 240px;
+  height: auto;
+}
+
+.tagline {
+  font-size: 14px;
+  color: var(--soft);
+  letter-spacing: 0.01em;
+}
+
+@keyframes splashIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes splashOut {
+  to {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+}

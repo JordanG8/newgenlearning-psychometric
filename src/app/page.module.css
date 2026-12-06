@@ -14,8 +14,9 @@
 }
 
 .card {
-  background: var(--surface);
+  background: linear-gradient(180deg, var(--surface) 0%, var(--surface-alt) 100%);
   border: 1px solid var(--line);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.03) inset, 0 18px 40px -28px rgba(0, 0, 0, 0.8);
   border-radius: 1.25rem;
   padding: 28px;
 }
@@ -103,8 +104,8 @@
   bottom: 0;
   right: 60%;
   width: 20%;
-  background: rgba(127, 212, 154, 0.18);
-  border: 1px solid rgba(127, 212, 154, 0.55);
+  background: var(--correct-band);
+  border: 1px solid var(--correct-line);
   border-radius: 999px;
 }
 
@@ -139,15 +140,16 @@
   align-items: center;
   height: 60px;
   border-radius: 999px;
-  background: var(--verbal);
-  color: var(--background);
+  background: var(--accent-fill);
+  color: var(--on-accent);
+  box-shadow: 0 10px 30px -12px rgba(36, 87, 243, 0.7);
   font-size: 18px;
   font-weight: 700;
   transition: background 150ms var(--ease), transform 120ms var(--ease);
 }
 
 .primaryCta:hover {
-  background: #ffcf61;
+  background: var(--accent-fill-hover);
 }
 
 .primaryCta:active {
@@ -163,7 +165,7 @@
 }
 
 .subLinks a:hover {
-  color: var(--ink);
+  color: var(--accent-soft);
 }
 
 .shelf {
@@ -189,5 +191,5 @@
 }
 
 .shelfCard:hover {
-  border-color: var(--faint);
+  border-color: var(--accent-line);
 }

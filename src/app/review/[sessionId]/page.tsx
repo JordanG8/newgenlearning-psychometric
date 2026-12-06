@@ -4,6 +4,7 @@ import { Suspense } from "react";
 import { TopBar } from "@/components/TopBar";
 import { getCurrentUser } from "@/lib/auth-session";
 import { ReviewClient } from "./review-client";
+import { BrandLoader } from "@/components/BrandLoader";
 
 async function ReviewBody({ params }: { params: Promise<{ sessionId: string }> }) {
   await connection();
@@ -29,16 +30,7 @@ export default function ReviewPage({
   return (
     <Suspense
       fallback={
-        <div
-          style={{
-            minHeight: "100vh",
-            display: "grid",
-            placeItems: "center",
-            color: "var(--dim)",
-          }}
-        >
-          טוען תחקור…
-        </div>
+        <BrandLoader fullscreen label="טוען תחקור…" />
       }
     >
       <ReviewBody params={params} />

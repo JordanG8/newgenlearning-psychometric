@@ -8,6 +8,7 @@ import { getCurrentUser } from "@/lib/auth-session";
 import { getDb } from "@/lib/db";
 import { lessonProgress, studyLessons } from "@/lib/db/schema";
 import styles from "./study-hall.module.css";
+import { BrandLoader } from "@/components/BrandLoader";
 
 async function StudyHallBody() {
   await connection();
@@ -207,8 +208,8 @@ async function StudyHallBody() {
                           style={{
                             fontSize: "12px",
                             fontWeight: 700,
-                            color: "var(--background)",
-                            background: "var(--verbal)",
+                            color: "var(--on-accent)",
+                            background: "var(--accent-fill)",
                             borderRadius: "999px",
                             padding: "3px 10px",
                             whiteSpace: "nowrap",
@@ -259,16 +260,7 @@ export default function StudyHallPage() {
   return (
     <Suspense
       fallback={
-        <div
-          style={{
-            minHeight: "100vh",
-            display: "grid",
-            placeItems: "center",
-            color: "var(--dim)",
-          }}
-        >
-          טוען חדר לימוד…
-        </div>
+        <BrandLoader fullscreen label="טוען חדר לימוד…" />
       }
     >
       <StudyHallBody />

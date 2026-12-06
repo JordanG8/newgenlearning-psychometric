@@ -161,8 +161,8 @@ export function SignInCheck({
           minHeight: "3rem",
           borderRadius: "0.875rem",
           border: 0,
-          background: "var(--accent)",
-          color: "var(--background)",
+          background: "var(--accent-fill)",
+          color: "var(--on-accent)",
           fontWeight: 700,
         }}
       >

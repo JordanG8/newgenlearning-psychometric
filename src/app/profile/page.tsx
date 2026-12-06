@@ -5,6 +5,7 @@ import { TopBar } from "@/components/TopBar";
 import { getUserAnalytics } from "@/lib/analytics";
 import { getCurrentUser } from "@/lib/auth-session";
 import { ProfileClient } from "./profile-client";
+import { BrandLoader } from "@/components/BrandLoader";
 
 async function ProfileBody() {
   await connection();
@@ -30,16 +31,7 @@ export default function ProfilePage() {
   return (
     <Suspense
       fallback={
-        <div
-          style={{
-            minHeight: "100vh",
-            display: "grid",
-            placeItems: "center",
-            color: "var(--dim)",
-          }}
-        >
-          טוען פרופיל וסטטיסטיקה…
-        </div>
+        <BrandLoader fullscreen label="טוען פרופיל וסטטיסטיקה…" />
       }
     >
       <ProfileBody />

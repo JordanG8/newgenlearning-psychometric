@@ -73,11 +73,11 @@ export function LessonPlayerClient({
   const guidedRight = curGuided ? guidedPick === curGuided.correctOption : false;
 
   const isQuant = lesson.domain === "quantitative";
-  const stepBorder = isQuant ? "var(--quant-deep)" : "#3d3626";
+  const stepBorder = isQuant ? "var(--quant-deep)" : "var(--verbal-line)";
   const stepAccent = isQuant ? "var(--quant-soft)" : "var(--verbal)";
 
   const ringOffset = (175.9 * (1 - timeLeft / 60)).toFixed(1);
-  const ringColor = timeLeft > 15 ? "var(--verbal)" : "var(--wrong)";
+  const ringColor = timeLeft > 15 ? "var(--accent)" : "var(--wrong)";
   const clockLabel = `0:${String(timeLeft).padStart(2, "0")}`;
 
   return (
@@ -300,8 +300,8 @@ export function LessonPlayerClient({
 
             <div
               style={{
-                background: "rgba(242, 193, 78, 0.08)",
-                border: "1px solid #6b5a2c",
+                background: "var(--verbal-wash)",
+                border: "1px solid var(--verbal-line-strong)",
                 borderRadius: "1.25rem",
                 padding: "18px 22px",
               }}
@@ -328,8 +328,8 @@ export function LessonPlayerClient({
                 minHeight: "56px",
                 borderRadius: "999px",
                 border: 0,
-                background: "var(--verbal)",
-                color: "var(--background)",
+                background: "var(--accent-fill)",
+                color: "var(--on-accent)",
                 fontSize: "17px",
                 fontWeight: 700,
               }}
@@ -375,9 +375,9 @@ export function LessonPlayerClient({
                   : "var(--line)";
                 const bg = guidedAnswered
                   ? isCorrectOpt
-                    ? "rgba(127, 212, 154, 0.1)"
+                    ? "var(--correct-wash)"
                     : isPicked
-                      ? "rgba(232, 115, 90, 0.1)"
+                      ? "var(--wrong-wash)"
                       : "var(--surface)"
                   : "var(--surface)";
 
@@ -437,8 +437,8 @@ export function LessonPlayerClient({
                   style={{
                     border: `1px solid ${
                       guidedRight
-                        ? "rgba(127, 212, 154, 0.45)"
-                        : "rgba(232, 115, 90, 0.45)"
+                        ? "var(--correct-line)"
+                        : "var(--wrong-line)"
                     }`,
                     borderRadius: "1.25rem",
                     padding: "16px 20px",
@@ -475,8 +475,8 @@ export function LessonPlayerClient({
                     minHeight: "56px",
                     borderRadius: "999px",
                     border: 0,
-                    background: "var(--verbal)",
-                    color: "var(--background)",
+                    background: "var(--accent-fill)",
+                    color: "var(--on-accent)",
                     fontSize: "17px",
                     fontWeight: 700,
                   }}
@@ -507,7 +507,7 @@ export function LessonPlayerClient({
                   viewBox="0 0 64 64"
                   style={{ width: "64px", height: "64px", transform: "rotate(-90deg)" }}
                 >
-                  <circle cx="32" cy="32" r="28" fill="none" stroke="#2a2a26" strokeWidth="5" />
+                  <circle cx="32" cy="32" r="28" fill="none" stroke="var(--line)" strokeWidth="5" />
                   <circle
                     cx="32"
                     cy="32"
@@ -577,7 +577,7 @@ export function LessonPlayerClient({
                             ? "var(--wrong)"
                             : "var(--line)"
                         : "var(--line)";
-                      const bg = done && isAns ? "rgba(127, 212, 154, 0.1)" : "var(--background)";
+                      const bg = done && isAns ? "var(--correct-wash)" : "var(--background)";
                       return (
                         <button
                           key={num}
@@ -607,7 +607,7 @@ export function LessonPlayerClient({
               <div
                 style={{
                   border: "1px solid var(--correct)",
-                  background: "rgba(127, 212, 154, 0.08)",
+                  background: "var(--correct-wash)",
                   borderRadius: "1.25rem",
                   padding: "20px 22px",
                   display: "flex",
@@ -667,9 +667,9 @@ export function LessonPlayerClient({
                 style={{
                   minHeight: "52px",
                   borderRadius: "999px",
-                  border: "1px solid var(--verbal)",
-                  background: "transparent",
-                  color: "var(--verbal)",
+                  border: "1px solid var(--accent-line)",
+                  background: "var(--accent-wash)",
+                  color: "var(--accent-soft)",
                   fontSize: "15px",
                   fontWeight: 700,
                 }}

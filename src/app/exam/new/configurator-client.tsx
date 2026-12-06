@@ -178,7 +178,7 @@ export function ConfiguratorClient({
             step={5}
             value={minutes}
             onChange={(e) => setMinutes(Number(e.target.value))}
-            style={{ flex: 1, accentColor: "#f2c14e" }}
+            style={{ flex: 1, accentColor: "var(--accent-fill)" }}
           />
           <span
             style={{
@@ -202,7 +202,7 @@ export function ConfiguratorClient({
         {/* Verbal block */}
         <div
           style={{
-            border: `1px solid ${verbal ? "var(--line)" : "#22221f"}`,
+            border: `1px solid ${verbal ? "var(--line)" : "var(--line-faint)"}`,
             borderRadius: "1rem",
             padding: "14px 16px",
             marginBottom: "10px",
@@ -264,8 +264,8 @@ export function ConfiguratorClient({
                     fontSize: "13px",
                     padding: "5px 11px",
                     borderRadius: "999px",
-                    border: `1px solid ${on ? "#3d3626" : "var(--line)"}`,
-                    background: on ? "rgba(242, 193, 78, 0.08)" : "transparent",
+                    border: `1px solid ${on ? "var(--verbal-line)" : "var(--line)"}`,
+                    background: on ? "var(--verbal-wash)" : "transparent",
                     color: on ? "var(--verbal)" : "var(--dim)",
                   }}
                 >
@@ -279,7 +279,7 @@ export function ConfiguratorClient({
         {/* Quant block */}
         <div
           style={{
-            border: `1px solid ${quant ? "var(--line)" : "#22221f"}`,
+            border: `1px solid ${quant ? "var(--line)" : "var(--line-faint)"}`,
             borderRadius: "1rem",
             padding: "14px 16px",
             marginBottom: "10px",
@@ -356,7 +356,7 @@ export function ConfiguratorClient({
         {/* Writing block */}
         <div
           style={{
-            border: `1px solid ${writing ? "var(--line)" : "#22221f"}`,
+            border: `1px solid ${writing ? "var(--line)" : "var(--line-faint)"}`,
             borderRadius: "1rem",
             padding: "14px 16px",
           }}
@@ -422,7 +422,7 @@ export function ConfiguratorClient({
             height="18"
             viewBox="0 0 24 24"
             fill="none"
-            stroke="#7fd49a"
+            stroke="var(--correct)"
             strokeWidth="2"
             strokeLinecap="round"
             style={{ flex: "none", marginTop: "1px" }}
@@ -493,8 +493,8 @@ export function ConfiguratorClient({
           height: "60px",
           borderRadius: "999px",
           border: 0,
-          background: "var(--verbal)",
-          color: "var(--background)",
+          background: "var(--accent-fill)",
+          color: "var(--on-accent)",
           fontSize: "18px",
           fontWeight: 700,
         }}

@@ -5,6 +5,7 @@ import { TopBar } from "@/components/TopBar";
 import { getUserAnalytics } from "@/lib/analytics";
 import { getCurrentUser } from "@/lib/auth-session";
 import styles from "./page.module.css";
+import { BrandLoader } from "@/components/BrandLoader";
 
 async function HomeContent() {
   await connection();
@@ -133,7 +134,7 @@ async function HomeContent() {
                         <div
                           key={idx}
                           className={styles.ladderSegment}
-                          style={{ background: "var(--verbal)" }}
+                          style={{ background: "var(--accent)" }}
                         />
                       );
                     }
@@ -144,7 +145,7 @@ async function HomeContent() {
                             style={{
                               width: `${partialPct}%`,
                               height: "100%",
-                              background: "var(--verbal)",
+                              background: "var(--accent)",
                               opacity: 0.55,
                             }}
                           />
@@ -264,7 +265,7 @@ async function HomeContent() {
 
               {analytics.leaks.length > 0 ? (
                 analytics.leaks.map((leak) => {
-                  const isQuant = leak.accent === "#7fb0ff";
+                  const isQuant = leak.accent === "var(--quant)";
                   return (
                     <div key={leak.rank} className={styles.leakRow}>
                       <span
@@ -305,7 +306,7 @@ async function HomeContent() {
                           fontSize: "13px",
                           fontWeight: 700,
                           color: isQuant ? "var(--quant-soft)" : "var(--verbal)",
-                          border: `1px solid ${isQuant ? "var(--quant-deep)" : "#3d3626"}`,
+                          border: `1px solid ${isQuant ? "var(--quant-deep)" : "var(--verbal-line)"}`,
                           background: isQuant ? "var(--quant-wash)" : "transparent",
                           borderRadius: "999px",
                           padding: "10px 14px",
@@ -334,7 +335,7 @@ async function HomeContent() {
         ) : (
           <section className={styles.card}>
             <div className={styles.cardHead}>
-              <span style={{ fontSize: "13px", color: "var(--verbal)", fontWeight: 700 }}>
+              <span style={{ fontSize: "13px", color: "var(--accent-soft)", fontWeight: 700 }}>
                 מתכונת דו-תחומית · דצמבר 2026
               </span>
               <span className={styles.splitPill}>
@@ -361,7 +362,7 @@ async function HomeContent() {
             <div className={styles.domainGrid}>
               <div className={styles.domainTile}>
                 <span style={{ fontSize: "14px", color: "var(--soft)" }}>שאלות אמת</span>
-                <span style={{ fontSize: "16px", fontWeight: 700, color: "var(--verbal)" }}>
+                <span style={{ fontSize: "16px", fontWeight: 700, color: "var(--accent-soft)" }}>
                   קישור לעמ׳ ב-PDF
                 </span>
               </div>
@@ -434,16 +435,7 @@ export default function HomePage() {
   return (
     <Suspense
       fallback={
-        <div
-          style={{
-            minHeight: "100vh",
-            display: "grid",
-            placeItems: "center",
-            color: "var(--dim)",
-          }}
-        >
-          טוען מרכז שליטה…
-        </div>
+        <BrandLoader fullscreen label="טוען מרכז שליטה…" />
       }
     >
       <HomeContent />

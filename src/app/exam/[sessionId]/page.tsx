@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import { getCurrentUser } from "@/lib/auth-session";
 import { ExamRunnerClient } from "./exam-runner-client";
+import { BrandLoader } from "@/components/BrandLoader";
 
 async function ExamBody({ params }: { params: Promise<{ sessionId: string }> }) {
   await connection();
@@ -22,16 +23,7 @@ export default function ExamPage({
   return (
     <Suspense
       fallback={
-        <div
-          style={{
-            minHeight: "100vh",
-            display: "grid",
-            placeItems: "center",
-            color: "var(--dim)",
-          }}
-        >
-          טוען בחינה…
-        </div>
+        <BrandLoader fullscreen label="טוען בחינה…" />
       }
     >
       <ExamBody params={params} />

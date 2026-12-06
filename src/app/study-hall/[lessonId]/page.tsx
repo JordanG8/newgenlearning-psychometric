@@ -6,6 +6,7 @@ import { getCurrentUser } from "@/lib/auth-session";
 import { getDb } from "@/lib/db";
 import { lessonProgress, studyLessons } from "@/lib/db/schema";
 import { LessonPlayerClient } from "./lesson-player-client";
+import { BrandLoader } from "@/components/BrandLoader";
 
 async function LessonBody({ params }: { params: Promise<{ lessonId: string }> }) {
   await connection();
@@ -59,16 +60,7 @@ export default function LessonPage({
   return (
     <Suspense
       fallback={
-        <div
-          style={{
-            minHeight: "100vh",
-            display: "grid",
-            placeItems: "center",
-            color: "var(--dim)",
-          }}
-        >
-          טוען שיעור…
-        </div>
+        <BrandLoader fullscreen label="טוען שיעור…" />
       }
     >
       <LessonBody params={params} />

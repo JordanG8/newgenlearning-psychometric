@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { NiteDiagram, Rich } from "@/components/Tex";
 import type { AutoDiagnosis, EssayFeedbackJson } from "@/lib/db/schema";
 
+import { BrandLoader } from "@/components/BrandLoader";
 interface ReviewItem {
   answerId: number;
   questionId: string;
@@ -66,35 +67,35 @@ const DIAGNOSIS_META: Record<
 > = {
   solid: {
     label: "מצוין",
-    color: "#7fd49a",
+    color: "var(--correct)",
     radius: "99px",
     solid: true,
     why: "נכון ובקצב טוב. אין מה לתקן כאן.",
   },
   blunder: {
     label: "מעידה קלה",
-    color: "#d6b874",
+    color: "var(--partial)",
     radius: "99px",
     solid: true,
     why: "טעות בשאלה בסיסית או החלפת תשובה מהירה. כנראה קריאה חפוזה או מסיח קלאסי.",
   },
   time_sink: {
     label: "בור זמן",
-    color: "#7fb0ff",
+    color: "var(--quant)",
     radius: "99px",
     solid: false,
     why: "תשובה נכונה, אבל עלתה כמעט פי 2 מקצב היעד. הזמן הזה יחסר בהמשך הפרק.",
   },
   time_squeeze: {
     label: "לחץ זמן",
-    color: "#c9c3b8",
+    color: "var(--soft)",
     radius: "99px",
     solid: false,
     why: "נענתה בחיפזון (פחות מ-10 שנ׳) או בסוף הפרק. הבעיה כאן בניהול הזמן, לא בחומר.",
   },
   gap: {
     label: "פער בחומר",
-    color: "#e8735a",
+    color: "var(--wrong)",
     radius: "3px",
     solid: true,
     why: "טעות בקצב רגיל. כדאי לעבור על שיעור ה-5 דקות בנושא זה.",
@@ -142,9 +143,7 @@ export function ReviewClient({ sessionId }: { sessionId: string }) {
 
   if (loading) {
     return (
-      <div style={{ maxWidth: "68rem", margin: "0 auto", padding: "48px 24px", color: "var(--dim)" }}>
-        מחשב תחקור וסטטיסטיקות…
-      </div>
+      <BrandLoader fullscreen label="מחשב תחקור וסטטיסטיקות…" />
     );
   }
 
@@ -271,7 +270,7 @@ export function ReviewClient({ sessionId }: { sessionId: string }) {
             }}
           >
             <div style={{ width: session.essayScaled ? "75%" : "100%", background: "var(--verbal)" }} />
-            {session.essayScaled && <div style={{ width: "25%", background: "#8a6f2e" }} />}
+            {session.essayScaled && <div style={{ width: "25%", background: "var(--verbal-deep)" }} />}
           </div>
           <div style={{ display: "flex", justifyContent: "space-between", fontSize: "13px", color: "var(--soft)" }}>
             <span>
@@ -392,10 +391,10 @@ export function ReviewClient({ sessionId }: { sessionId: string }) {
                   const barH = Math.max(Math.min(ratio, 2) * 40, 4);
                   const barC =
                     timeSec > it.targetPaceSec * 1.4
-                      ? "#7fb0ff"
+                      ? "var(--quant)"
                       : timeSec < it.targetPaceSec * 0.35
-                        ? "#c9c3b8"
-                        : "#5a5650";
+                        ? "var(--soft)"
+                        : "var(--faint)";
 
                   return (
                     <button
@@ -411,7 +410,7 @@ export function ReviewClient({ sessionId }: { sessionId: string }) {
                         flexDirection: "column",
                         alignItems: "center",
                         gap: "8px",
-                        background: on ? "#232320" : "transparent",
+                        background: on ? "var(--surface-raised)" : "transparent",
                         border: `1px solid ${on ? "var(--faint)" : "transparent"}`,
                         borderRadius: "10px",
                         padding: "6px 0",
@@ -514,7 +513,7 @@ export function ReviewClient({ sessionId }: { sessionId: string }) {
                     marginInlineStart: "auto",
                     fontSize: "13px",
                     fontWeight: 700,
-                    color: "#111110",
+                    color: "var(--background)",
                     background: diag.color,
                     borderRadius: "999px",
                     padding: "4px 12px",
@@ -626,9 +625,9 @@ export function ReviewClient({ sessionId }: { sessionId: string }) {
                                   : "var(--line)"
                             }`,
                             background: isAns
-                              ? "rgba(127, 212, 154, 0.08)"
+                              ? "var(--correct-wash)"
                               : isMine
-                                ? "rgba(232, 115, 90, 0.08)"
+                                ? "var(--wrong-wash)"
                                 : "transparent",
                             fontSize: "14.5px",
                             display: "flex",
@@ -820,7 +819,7 @@ export function ReviewClient({ sessionId }: { sessionId: string }) {
                     alignItems: "center",
                     minHeight: "48px",
                     borderRadius: "999px",
-                    border: "1px solid #3d3626",
+                    border: "1px solid var(--verbal-line)",
                     color: "var(--verbal)",
                     fontSize: "14px",
                     fontWeight: 700,
@@ -839,8 +838,9 @@ export function ReviewClient({ sessionId }: { sessionId: string }) {
         <section
           aria-label="המלצה"
           style={{
-            background: "var(--verbal)",
-            color: "var(--background)",
+            background: "linear-gradient(120deg, var(--brand-blue) 0%, var(--brand-blue-deep) 100%)",
+            color: "var(--on-accent)",
+            boxShadow: "0 18px 40px -20px rgba(36, 87, 243, 0.75)",
             borderRadius: "1.25rem",
             padding: "20px 24px",
             display: "flex",
@@ -865,8 +865,8 @@ export function ReviewClient({ sessionId }: { sessionId: string }) {
               minHeight: "52px",
               padding: "0 24px",
               borderRadius: "999px",
-              background: "var(--background)",
-              color: "var(--verbal)",
+              background: "var(--on-accent)",
+              color: "var(--brand-blue-deep)",
               fontSize: "16px",
               fontWeight: 700,
             }}
