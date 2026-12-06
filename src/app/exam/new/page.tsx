@@ -8,6 +8,7 @@ import { getCurrentUser } from "@/lib/auth-session";
 import { getDb } from "@/lib/db";
 import { questions } from "@/lib/db/schema";
 import { ConfiguratorClient } from "./configurator-client";
+import { BrandLoader } from "@/components/BrandLoader";
 
 async function ConfiguratorBody() {
   await connection();
@@ -43,16 +44,7 @@ export default function NewExamPage() {
   return (
     <Suspense
       fallback={
-        <div
-          style={{
-            minHeight: "100vh",
-            display: "grid",
-            placeItems: "center",
-            color: "var(--dim)",
-          }}
-        >
-          טוען הגדרות סימולציה…
-        </div>
+        <BrandLoader fullscreen label="טוען הגדרות סימולציה…" />
       }
     >
       <ConfiguratorBody />

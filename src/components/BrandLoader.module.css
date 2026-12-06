@@ -1,0 +1,26 @@
+.wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 32px 16px;
+  color: var(--dim);
+  text-align: center;
+}
+
+.fullscreen {
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+.art {
+  display: block;
+  filter: drop-shadow(0 12px 28px rgba(36, 87, 243, 0.35));
+}
+
+.label {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}

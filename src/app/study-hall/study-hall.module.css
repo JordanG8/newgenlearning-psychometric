@@ -9,5 +9,5 @@
 }
 
 .rowLink:hover {
-  background: #1f1f1c;
+  background: var(--surface-hover);
 }

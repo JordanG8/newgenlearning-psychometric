@@ -4,6 +4,7 @@ import { Suspense } from "react";
 import { getCurrentUser } from "@/lib/auth-session";
 import { getNeonAuth } from "@/lib/neon-auth";
 import { SignInClient } from "./sign-in-client";
+import { BrandLoader } from "@/components/BrandLoader";
 
 async function SignInBody() {
   await connection();
@@ -19,16 +20,7 @@ export default function SignInPage() {
   return (
     <Suspense
       fallback={
-        <div
-          style={{
-            minHeight: "100vh",
-            display: "grid",
-            placeItems: "center",
-            color: "var(--dim)",
-          }}
-        >
-          טוען…
-        </div>
+        <BrandLoader fullscreen label="טוען…" />
       }
     >
       <SignInBody />

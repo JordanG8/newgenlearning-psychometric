@@ -120,7 +120,7 @@ export function ProfileClient({
         >
           <div style={{ border: "1px solid var(--line)", borderRadius: "1rem", padding: "12px 14px" }}>
             <div style={{ fontSize: "12px", color: "var(--dim)" }}>רצף</div>
-            <div style={{ fontSize: "24px", fontWeight: 700, color: "var(--verbal)" }}>
+            <div style={{ fontSize: "24px", fontWeight: 700, color: "var(--accent-soft)" }}>
               {analytics.streakDays} ימים
             </div>
           </div>
@@ -206,11 +206,11 @@ export function ProfileClient({
                 viewBox="0 0 440 400"
                 style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }}
               >
-                <path d={gridPath} fill="none" stroke="#2a2a26" strokeWidth="1" />
+                <path d={gridPath} fill="none" stroke="var(--line)" strokeWidth="1" />
                 <polygon
                   points={polygonPoints}
-                  fill="rgba(242, 193, 78, 0.10)"
-                  stroke="#eee9df"
+                  fill="var(--verbal-wash)"
+                  stroke="var(--ink)"
                   strokeWidth="1.5"
                   strokeLinejoin="round"
                 />
@@ -269,7 +269,7 @@ export function ProfileClient({
                           borderRadius: "99px",
                           background: ax.accent,
                           border: "3px solid var(--surface)",
-                          boxShadow: `0 0 0 1.5px ${on ? "#eee9df" : "transparent"}`,
+                          boxShadow: `0 0 0 1.5px ${on ? "var(--ink)" : "transparent"}`,
                         }}
                       />
                     </button>
@@ -335,7 +335,7 @@ export function ProfileClient({
             ) : (
               <div style={{ padding: "20px", fontSize: "14px", color: "var(--dim)" }}>
                 עדיין אין סימולציות שהושלמו.{" "}
-                <Link href="/exam/new" style={{ color: "var(--verbal)" }}>
+                <Link href="/exam/new" style={{ color: "var(--accent-soft)" }}>
                   בנו את הסימולציה הראשונה ←
                 </Link>
               </div>
@@ -354,7 +354,7 @@ export function ProfileClient({
             style={{
               position: "fixed",
               inset: 0,
-              background: "rgba(10, 10, 9, 0.6)",
+              background: "var(--scrim)",
               border: 0,
               zIndex: 45,
             }}
@@ -434,7 +434,7 @@ export function ProfileClient({
               { label: "קשה", val: activeAxis.byDifficulty.hard },
             ].map((x) => {
               const barColor =
-                x.val >= 70 ? "#7fd49a" : x.val >= 50 ? "#d6b874" : "#e8735a";
+                x.val >= 70 ? "var(--correct)" : x.val >= 50 ? "var(--partial)" : "var(--wrong)";
               return (
                 <div
                   key={x.label}
@@ -519,7 +519,7 @@ export function ProfileClient({
                     href={`${m.pdfUrl}#page=${m.pageNumber}`}
                     target="_blank"
                     rel="noreferrer"
-                    style={{ fontSize: "13px", whiteSpace: "nowrap", color: "var(--verbal)" }}
+                    style={{ fontSize: "13px", whiteSpace: "nowrap", color: "var(--accent-soft)" }}
                   >
                     עמ׳ {m.pageNumber} ↗
                   </a>
@@ -540,8 +540,8 @@ export function ProfileClient({
                 alignItems: "center",
                 minHeight: "54px",
                 borderRadius: "999px",
-                background: "var(--verbal)",
-                color: "var(--background)",
+                background: "var(--accent-fill)",
+                color: "var(--on-accent)",
                 fontSize: "15px",
                 fontWeight: 700,
                 padding: "0 16px",
