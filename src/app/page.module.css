@@ -12,120 +12,118 @@
   flex: 1;
   min-height: 0;
   width: 100%;
-  max-width: 68rem;
+  max-width: 60rem;
   margin: 0 auto;
-  padding: 20px 24px;
+  padding: 32px 24px;
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-content: start;
   gap: 16px;
   overflow-y: auto;
 }
 
-/* Signed-out / no-data: one centered column */
 .mainIntro {
-  grid-template-columns: minmax(0, 1fr);
-  max-width: 36rem;
-  align-content: center;
-}
-
-.mainIntro .shelf {
-  margin-top: 8px;
-}
-
-.colMain,
-.colSide {
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  min-height: 0;
+  justify-content: center;
+  max-width: 28rem;
+  gap: 16px;
 }
 
-.leaksCard {
-  flex: 1;
-  min-height: 0;
-  overflow-y: auto;
-}
-
-@media (max-width: 900px) {
-  .main {
-    grid-template-columns: minmax(0, 1fr);
-    max-width: 34rem;
-    padding: 12px 16px;
-    gap: 12px;
-  }
-  .colMain,
-  .colSide {
-    min-height: auto;
-  }
-  .leaksCard {
-    flex: none;
-    overflow: visible;
-  }
+.col {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
 }
 
 .card {
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: 4px;
-  padding: 20px 22px;
+  padding: 20px;
 }
 
-.cardHead {
+/* One text size for titles and body; hierarchy comes from weight and the score */
+.cardTitle {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.muted {
+  color: var(--dim);
+}
+
+.row {
   display: flex;
   justify-content: space-between;
-  align-items: center;
+  align-items: baseline;
   gap: 12px;
-  flex-wrap: wrap;
 }
 
 .scoreRow {
   display: flex;
   align-items: baseline;
-  gap: 10px;
+  gap: 8px;
   margin-top: 8px;
 }
 
-.scoreHero {
-  font-size: clamp(48px, 7vh, 64px);
+.score {
+  font-size: 56px;
   font-weight: 700;
   line-height: 1;
   letter-spacing: -0.02em;
 }
 
-.domainGrid {
+.delta {
+  margin-inline-start: auto;
+  font-weight: 600;
+}
+
+.domains {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
-  margin-top: 14px;
+  margin: 20px 0;
 }
 
-.domainTile {
-  border: 1px solid var(--line);
-  border-radius: 4px;
-  padding: 12px 14px;
+.domain {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 10px 12px;
+}
+
+.domain b {
+  font-size: 20px;
 }
 
 .ladder {
   display: flex;
   gap: 4px;
+  margin-top: 8px;
 }
 
 .ladderSegment {
   flex: 1;
-  height: 10px;
-  border-radius: 3px;
+  height: 8px;
+  border-radius: 2px;
   background: var(--line);
   overflow: hidden;
 }
 
+.ladderFill {
+  width: 100%;
+  height: 100%;
+  background: var(--accent);
+}
+
 .flowTrack {
   position: relative;
-  margin: 24px 0 8px;
-  height: 12px;
-  border-radius: 4px;
+  margin: 28px 0 12px;
+  height: 8px;
+  border-radius: 2px;
   background: var(--line);
 }
 
@@ -136,99 +134,51 @@
   right: 60%;
   width: 20%;
   background: var(--correct-band);
-  border-radius: 4px;
-}
-
-.flowMarkerWrap {
-  position: absolute;
-  top: 50%;
-  transform: translate(50%, -50%);
-  transition: right 600ms var(--ease);
 }
 
 .flowMarker {
+  position: absolute;
+  top: 50%;
+  transform: translate(50%, -50%);
   background: var(--correct);
   color: var(--background);
   font-size: 13px;
   font-weight: 700;
-  padding: 3px 10px;
+  padding: 2px 8px;
   border-radius: 2px;
+}
+
+.leaksCard {
+  flex: 1;
+}
+
+.leaks {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
 }
 
 .leakRow {
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 10px 0;
+  gap: 16px;
+  padding: 12px 0;
   border-top: 1px solid var(--line);
 }
 
-.primaryCta {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  min-height: 48px;
-  flex-shrink: 0;
-  border-radius: 4px;
-  background: var(--accent-fill);
-  color: var(--on-accent);
-  font-size: 16px;
-  font-weight: 600;
-  transition: background 150ms var(--ease);
+.leakRow:first-child {
+  border-top: 0;
 }
 
-.primaryCta:hover {
-  background: var(--accent-fill-hover);
-}
-
-
-.subLinks {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 6px 20px;
-  font-size: 14px;
-  color: var(--soft);
-}
-
-.subLinks a:hover {
-  color: var(--accent-soft);
-}
-
-.shelf {
-  margin-top: auto;
-  border-top: 1px solid var(--line);
-  padding-top: 12px;
-}
-
-.shelfGrid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
-}
-
-.shelfCard {
-  border: 1px solid var(--line);
-  border-radius: 4px;
-  padding: 10px 14px;
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  transition: border-color 150ms var(--ease);
-}
-
-.shelfCard:hover {
-  border-color: var(--faint);
-}
-
-.shelfTitle {
-  font-size: 12px;
-  color: var(--dim);
-  margin-bottom: 8px;
+.leakTitle {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .leakLink {
-  font-size: 14px;
   font-weight: 600;
   color: var(--accent-soft);
   white-space: nowrap;
@@ -238,57 +188,66 @@
   text-decoration: underline;
 }
 
-/* Phones: tighten everything so the home screen still fits one screen */
-@media (max-width: 640px) {
+.primaryCta {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 48px;
+  border-radius: 4px;
+  background: var(--accent-fill);
+  color: var(--on-accent);
+  font-weight: 600;
+  transition: background 150ms var(--ease);
+}
+
+.primaryCta:hover {
+  background: var(--accent-fill-hover);
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 20px;
+  color: var(--soft);
+}
+
+.links a:hover {
+  color: var(--accent-soft);
+}
+
+.introTitle {
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.introText {
+  font-size: 18px;
+  color: var(--soft);
+  margin-bottom: 8px;
+}
+
+@media (max-width: 800px) {
   .main {
-    padding: 10px 12px;
-    gap: 10px;
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 32rem;
+    padding: 16px;
+    gap: 12px;
   }
-  .colMain,
-  .colSide {
-    gap: 10px;
+  .col {
+    gap: 12px;
   }
   .card {
-    padding: 14px 16px !important;
+    padding: 16px;
   }
-  .scoreHero {
-    font-size: 52px;
+  .score {
+    font-size: 48px;
   }
-  .domainGrid {
-    margin-top: 10px;
-    gap: 8px;
-  }
-  .domainTile {
-    padding: 8px 12px;
-  }
-  .flowTrack {
-    margin: 18px 0 6px;
-  }
-  .ladderNote,
-  .flowInsight,
-  .leakDetail,
-  .leaksSub,
-  .shelfUrl,
-  .shelfTitle {
-    display: none;
+  .domains {
+    margin: 14px 0;
   }
   .leakRow {
-    padding: 8px 0;
-  }
-  .leakRow:nth-of-type(n + 2) {
-    display: none;
-  }
-  .primaryCta {
-    min-height: 48px;
-    font-size: 16px;
-  }
-  .shelf {
-    padding-top: 8px;
-  }
-  .shelfGrid {
-    gap: 8px;
-  }
-  .shelfCard {
-    padding: 8px 12px;
+    padding: 10px 0;
   }
 }

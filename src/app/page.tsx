@@ -16,22 +16,32 @@ async function HomeContent() {
   const levelExact = score !== null ? Math.max(1, Math.min(10, (score - 200) / 60)) : 0;
   const fullBars = Math.floor(levelExact);
   const partialPct = Math.round((levelExact - fullBars) * 100);
-  const nextLevelThreshold = Math.min(800, (fullBars + 1) * 60 + 200);
-  const pointsToNext = score !== null ? Math.max(0, nextLevelThreshold - score) : 0;
 
   const flowPos = analytics?.hasData
     ? Math.max(4, Math.min(96, analytics.flow.accuracyPct))
     : 70;
 
-  const cta = (
-    <HomeCta
-      user={Boolean(user)}
-      latestSessionId={analytics?.latestSessionId ?? null}
-      latestDateLabel={analytics?.latestDateLabel ?? null}
-    />
+  const links = (
+    <nav aria-label="קישורים" className={styles.links}>
+      <Link href="/study-hall">חדר לימוד</Link>
+      {user && <Link href="/profile">היסטוריה</Link>}
+      {analytics?.latestSessionId && (
+        <Link href={`/review/${analytics.latestSessionId}`}>תחקור אחרון</Link>
+      )}
+      <a href="https://ozar-sigma.vercel.app" target="_blank" rel="noreferrer">
+        אוצר
+      </a>
+      <a href="https://maarich.vercel.app" target="_blank" rel="noreferrer">
+        מעריך
+      </a>
+    </nav>
   );
-  const shelf = <PracticeShelf />;
-  const hasDashboard = Boolean(user && analytics?.hasData && score !== null);
+
+  const cta = (
+    <Link href={user ? "/exam/new" : "/sign-in"} className={styles.primaryCta}>
+      {user ? "סימולציה חדשה" : "התחברות"}
+    </Link>
+  );
 
   return (
     <div className={styles.page}>
@@ -40,155 +50,71 @@ async function HomeContent() {
         user={user ? { name: user.name, email: user.email } : null}
       />
 
-      <main className={`${styles.main} ${hasDashboard ? "" : styles.mainIntro}`}>
-        {user && analytics?.hasData && score !== null ? (
-          <>
-            <div className={styles.colMain}>
-            <section aria-label="ציון ומוכנות" className={styles.card}>
-              <div className={styles.cardHead}>
-                <span style={{ fontSize: "13px", color: "var(--dim)" }}>
-                  ציון משוער · סימולציה מ-{analytics.latestDateLabel}
-                </span>
-              </div>
-
+      {user && analytics?.hasData && score !== null ? (
+        <main className={styles.main}>
+          <div className={styles.col}>
+            <section aria-label="ציון משוער" className={styles.card}>
+              <h2 className={styles.cardTitle}>ציון משוער</h2>
               <div className={styles.scoreRow}>
-                <span className={styles.scoreHero}>{score}</span>
-                <span style={{ fontSize: "20px", color: "var(--dim)" }}>/ 800</span>
+                <span className={styles.score}>{score}</span>
+                <span className={styles.muted}>/ 800</span>
                 {analytics.scoreDelta !== null && (
                   <span
+                    dir="ltr"
+                    className={styles.delta}
                     style={{
-                      marginInlineStart: "auto",
-                      fontSize: "14px",
-                      fontWeight: 700,
                       color:
-                        analytics.scoreDelta >= 0
-                          ? "var(--correct)"
-                          : "var(--wrong)",
+                        analytics.scoreDelta >= 0 ? "var(--correct)" : "var(--wrong)",
                     }}
                   >
-                    {analytics.scoreDelta >= 0
-                      ? `+${analytics.scoreDelta}`
-                      : analytics.scoreDelta}{" "}
-                    מהסימולציה הקודמת
+                    {analytics.scoreDelta >= 0 ? `+${analytics.scoreDelta}` : analytics.scoreDelta}
                   </span>
                 )}
               </div>
 
-              <div className={styles.domainGrid}>
-                <div className={styles.domainTile}>
-                  <span style={{ fontSize: "14px", color: "var(--soft)" }}>
-                    מילולי
-                  </span>
-                  <span>
-                    <b style={{ fontSize: "22px", color: "var(--verbal)" }}>
-                      {analytics.verbalScaled ?? "—"}
-                    </b>
-                    <span style={{ fontSize: "12px", color: "var(--dim)" }}>
-                      {" "}
-                      / 150
-                    </span>
-                  </span>
+              <div className={styles.domains}>
+                <div className={styles.domain}>
+                  <span>מילולי</span>
+                  <b style={{ color: "var(--verbal)" }}>{analytics.verbalScaled ?? "—"}</b>
                 </div>
-                <div className={styles.domainTile}>
-                  <span style={{ fontSize: "14px", color: "var(--soft)" }}>
-                    כמותי
-                  </span>
-                  <span>
-                    <b style={{ fontSize: "22px", color: "var(--quant)" }}>
-                      {analytics.quantScaled ?? "—"}
-                    </b>
-                    <span style={{ fontSize: "12px", color: "var(--dim)" }}>
-                      {" "}
-                      / 150
-                    </span>
-                  </span>
+                <div className={styles.domain}>
+                  <span>כמותי</span>
+                  <b style={{ color: "var(--quant)" }}>{analytics.quantScaled ?? "—"}</b>
                 </div>
               </div>
 
-              <div style={{ marginTop: "16px" }}>
-                <div
-                  style={{
-                    display: "flex",
-                    justifyContent: "space-between",
-                    fontSize: "13px",
-                    marginBottom: "8px",
-                  }}
-                >
-                  <span style={{ color: "var(--soft)", fontWeight: 600 }}>
-                    סולם מוכנות
-                  </span>
-                  <span style={{ color: "var(--dim)" }}>
-                    רמה {fullBars} מתוך 10
-                  </span>
-                </div>
-                <div
-                  role="img"
-                  aria-label={`רמה ${fullBars} מתוך 10`}
-                  className={styles.ladder}
-                >
-                  {Array.from({ length: 10 }, (_, idx) => {
-                    if (idx < fullBars) {
-                      return (
-                        <div
-                          key={idx}
-                          className={styles.ladderSegment}
-                          style={{ background: "var(--accent)" }}
-                        />
-                      );
-                    }
-                    if (idx === fullBars && partialPct > 0) {
-                      return (
-                        <div key={idx} className={styles.ladderSegment}>
-                          <div
-                            style={{
-                              width: `${partialPct}%`,
-                              height: "100%",
-                              background: "var(--accent)",
-                              opacity: 0.55,
-                            }}
-                          />
-                        </div>
-                      );
-                    }
-                    return <div key={idx} className={styles.ladderSegment} />;
-                  })}
-                </div>
-                <p
-                  className={styles.ladderNote}
-                  style={{
-                    margin: "8px 0 0",
-                    fontSize: "13px",
-                    color: "var(--dim)",
-                  }}
-                >
-                  {score < 800
-                    ? `עוד ${pointsToNext} נקודות לרמה ${Math.min(10, fullBars + 1)} (${nextLevelThreshold}+)`
-                    : "שליטה מלאה · 800"}
-                </p>
+              <div className={styles.row}>
+                <span>רמה</span>
+                <span dir="ltr" className={styles.muted}>{fullBars} / 10</span>
+              </div>
+              <div role="img" aria-label={`רמה ${fullBars} מתוך 10`} className={styles.ladder}>
+                {Array.from({ length: 10 }, (_, idx) => (
+                  <div key={idx} className={styles.ladderSegment}>
+                    {(idx < fullBars || (idx === fullBars && partialPct > 0)) && (
+                      <div
+                        className={styles.ladderFill}
+                        style={
+                          idx === fullBars
+                            ? { width: `${partialPct}%`, opacity: 0.55 }
+                            : undefined
+                        }
+                      />
+                    )}
+                  </div>
+                ))}
               </div>
             </section>
-            {cta}
-            </div>
 
-            <div className={styles.colSide}>
-            <section
-              aria-label="אזור הזרימה"
-              className={styles.card}
-              style={{ padding: "18px 22px" }}
-            >
-              <div
-                style={{
-                  display: "flex",
-                  justifyContent: "space-between",
-                  alignItems: "center",
-                }}
-              >
-                <h2 style={{ fontSize: "16px", fontWeight: 700 }}>
-                  אזור הזרימה
-                </h2>
+            {cta}
+            {links}
+          </div>
+
+          <div className={styles.col}>
+            <section aria-label="אזור הזרימה" className={styles.card}>
+              <div className={styles.row}>
+                <h2 className={styles.cardTitle}>אזור הזרימה</h2>
                 <span
                   style={{
-                    fontSize: "13px",
                     fontWeight: 600,
                     color:
                       analytics.flow.zone === "flow"
@@ -201,234 +127,53 @@ async function HomeContent() {
                   {analytics.flow.zoneLabelHe}
                 </span>
               </div>
-
-              <div className={styles.flowTrack}>
+              <div className={styles.flowTrack} title="60%–80% דיוק = אזור הזרימה">
                 <div className={styles.flowBand} />
-                <div
-                  className={styles.flowMarkerWrap}
-                  style={{ right: `${flowPos}%` }}
-                >
-                  <div className={styles.flowMarker}>
-                    {analytics.flow.accuracyPct}%
-                  </div>
+                <div className={styles.flowMarker} style={{ right: `${flowPos}%` }}>
+                  {analytics.flow.accuracyPct}%
                 </div>
               </div>
-
-              <div
-                style={{
-                  display: "flex",
-                  fontSize: "12px",
-                  color: "var(--dim)",
-                }}
-              >
-                <span style={{ width: "60%" }}>קשה מדי</span>
-                <span
-                  style={{
-                    width: "20%",
-                    textAlign: "center",
-                    color: "var(--correct)",
-                    fontWeight: 600,
-                  }}
-                >
-                  60%–80%
-                </span>
-                <span style={{ width: "20%", textAlign: "left" }}>קל מדי</span>
-              </div>
-
-              <p
-                className={styles.flowInsight}
-                style={{
-                  margin: "10px 0 0",
-                  fontSize: "14px",
-                  lineHeight: 1.6,
-                  color: "var(--soft)",
-                }}
-              >
-                {analytics.flow.insightHe}
-              </p>
             </section>
 
-            <section
-              aria-label="דליפות נקודות"
-              className={`${styles.card} ${styles.leaksCard}`}
-              style={{ padding: "18px 22px 6px" }}
-            >
-              <h2 style={{ fontSize: "16px", fontWeight: 700 }}>
-                איפה הולכות הנקודות
-              </h2>
-              <p
-                className={styles.leaksSub}
-                style={{
-                  margin: "4px 0 8px",
-                  fontSize: "13px",
-                  color: "var(--dim)",
-                }}
-              >
-                לפי הערכת נקודות שאבדו
-              </p>
-
+            <section aria-label="נקודות חלשות" className={`${styles.card} ${styles.leaksCard}`}>
+              <h2 className={styles.cardTitle}>נקודות חלשות</h2>
               {analytics.leaks.length > 0 ? (
-                analytics.leaks.slice(0, 3).map((leak) => {
-                  return (
-                    <div key={leak.rank} className={styles.leakRow}>
-                      <span
-                        style={{
-                          fontSize: "13px",
-                          color: "var(--dim)",
-                          width: "14px",
-                        }}
-                      >
-                        {leak.rank}
-                      </span>
-                      <div style={{ flex: 1, minWidth: 0 }}>
-                        <div style={{ fontSize: "15px", fontWeight: 700 }}>
-                          {leak.titleHe}
-                        </div>
-                        <div
-                          className={styles.leakDetail}
-                          style={{
-                            fontSize: "13px",
-                            color: "var(--dim)",
-                            marginTop: "2px",
-                          }}
-                        >
-                          {leak.detailHe}
-                        </div>
-                      </div>
-                      <span
-                        dir="ltr"
-                        style={{
-                          fontSize: "15px",
-                          fontWeight: 700,
-                          color: "var(--soft)",
-                        }}
-                      >
+                <ul className={styles.leaks}>
+                  {analytics.leaks.slice(0, 3).map((leak) => (
+                    <li key={leak.rank} className={styles.leakRow}>
+                      <span className={styles.leakTitle}>{leak.titleHe}</span>
+                      <span dir="ltr" className={styles.muted}>
                         −{leak.estimatedPointsLost}
                       </span>
-                      <Link
-                        href={`/study-hall/${leak.lessonId}`}
-                        className={styles.leakLink}
-                      >
+                      <Link href={`/study-hall/${leak.lessonId}`} className={styles.leakLink}>
                         לשיעור
                       </Link>
-                    </div>
-                  );
-                })
+                    </li>
+                  ))}
+                </ul>
               ) : (
-                <div
-                  style={{
-                    padding: "14px 0 16px",
-                    fontSize: "14px",
-                    color: "var(--dim)",
-                    borderTop: "1px solid var(--line)",
-                  }}
-                >
-                  אין נקודות חלשות בולטות כרגע.
-                </div>
+                <p className={styles.muted} style={{ marginTop: "12px" }}>
+                  אין כרגע.
+                </p>
               )}
             </section>
-            {shelf}
-            </div>
-          </>
-        ) : (
-          <>
-          <div className={styles.colMain}>
-          <section className={styles.card}>
-            <h1 style={{ fontSize: "24px", fontWeight: 700, lineHeight: 1.3 }}>
-              סימולטור פסיכומטרי
-            </h1>
-            <p style={{ color: "var(--soft)", marginTop: "8px", fontSize: "16px", lineHeight: 1.6 }}>
-              סימולציות מקוצרות משאלות אמת של מאל״ו, ציון משוער 200–800, תחקור לכל שאלה
-              ושיעורים קצרים לפי הנקודות החלשות שלך.
-            </p>
-          </section>
           </div>
-          <div className={styles.colSide}>
-            {cta}
-            {shelf}
-          </div>
-          </>
-        )}
-      </main>
+        </main>
+      ) : (
+        <main className={`${styles.main} ${styles.mainIntro}`}>
+          <h1 className={styles.introTitle}>סימולטור פסיכומטרי</h1>
+          <p className={styles.introText}>שאלות אמת של מאל״ו, ציון משוער ותחקור לכל שאלה.</p>
+          {cta}
+          {links}
+        </main>
+      )}
     </div>
-  );
-}
-
-function HomeCta({
-  user,
-  latestSessionId,
-  latestDateLabel,
-}: {
-  user: boolean;
-  latestSessionId: string | null;
-  latestDateLabel: string | null;
-}) {
-  return (
-    <>
-        <Link
-          href={user ? "/exam/new" : "/sign-in"}
-          className={styles.primaryCta}
-        >
-          {user ? "סימולציה חדשה" : "התחברות"}
-        </Link>
-
-        <div className={styles.subLinks}>
-          <Link href="/study-hall">חדר לימוד</Link>
-          {user && <Link href="/profile">היסטוריית בחינות</Link>}
-          {latestSessionId && (
-            <Link href={`/review/${latestSessionId}`}>
-              תחקור אחרון ({latestDateLabel})
-            </Link>
-          )}
-        </div>
-    </>
-  );
-}
-
-function PracticeShelf() {
-  return (
-
-        <section aria-label="מדף תרגול" className={styles.shelf}>
-          <div className={styles.shelfTitle}>כלים נוספים</div>
-          <div className={styles.shelfGrid}>
-            <a
-              href="https://ozar-sigma.vercel.app"
-              target="_blank"
-              rel="noreferrer"
-              className={styles.shelfCard}
-            >
-              <span style={{ fontSize: "15px", fontWeight: 600, color: "var(--ink)" }}>
-                אוצר
-              </span>
-              <span dir="ltr" className={styles.shelfUrl} style={{ fontSize: "12px", color: "var(--dim)", textAlign: "right" }}>
-                ozar-sigma.vercel.app
-              </span>
-            </a>
-            <a
-              href="https://maarich.vercel.app"
-              target="_blank"
-              rel="noreferrer"
-              className={styles.shelfCard}
-            >
-              <span style={{ fontSize: "15px", fontWeight: 600, color: "var(--ink)" }}>
-                מעריך
-              </span>
-              <span dir="ltr" className={styles.shelfUrl} style={{ fontSize: "12px", color: "var(--dim)", textAlign: "right" }}>
-                maarich.vercel.app
-              </span>
-            </a>
-          </div>
-        </section>
   );
 }
 
 export default function HomePage() {
   return (
-    <Suspense
-      fallback={
-        <BrandLoader fullscreen label="טוען מרכז שליטה…" />
-      }
-    >
+    <Suspense fallback={<BrandLoader fullscreen label="טוען…" />}>
       <HomeContent />
     </Suspense>
   );

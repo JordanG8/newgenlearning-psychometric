@@ -14,7 +14,7 @@
     "test": "vitest run src"
   },
   "dependencies": {
-    "@fontsource-variable/assistant": "^5.2.5",
+    "@fontsource-variable/open-sans": "^5.3.1",
     "@neon/auth": "^0.8.2",
     "@neondatabase/serverless": "^1.0.2",
     "ai": "^7.0.177",

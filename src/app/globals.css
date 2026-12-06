@@ -75,7 +75,7 @@ body {
 body {
   background: var(--background);
   color: var(--ink);
-  font: 1.0625rem / 1.6 "Assistant Variable", Arial, sans-serif;
+  font: 1rem / 1.55 "Open Sans Variable", Arial, sans-serif;
   font-variant-numeric: tabular-nums;
   -webkit-tap-highlight-color: transparent;
 }
