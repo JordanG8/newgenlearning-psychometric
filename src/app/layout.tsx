@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import "@fontsource-variable/assistant";
+import "@fontsource-variable/open-sans";
 import "katex/dist/katex.min.css";
 import "./globals.css";
 import { SPLASH_SEEN_SCRIPT, SplashScreen } from "@/components/SplashScreen";

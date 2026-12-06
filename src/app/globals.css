@@ -73,12 +73,9 @@ body {
 }
 
 body {
-  background:
-    radial-gradient(60rem 32rem at 50% -12rem, rgba(36, 87, 243, 0.16), transparent 70%),
-    var(--background);
-  background-attachment: fixed;
+  background: var(--background);
   color: var(--ink);
-  font: 1.0625rem / 1.6 "Assistant Variable", Arial, sans-serif;
+  font: 1rem / 1.55 "Open Sans Variable", Arial, sans-serif;
   font-variant-numeric: tabular-nums;
   -webkit-tap-highlight-color: transparent;
 }
@@ -138,21 +135,22 @@ button:disabled {
   margin: 0;
 }
 
-@keyframes flowRing {
-  0% {
-    box-shadow: 0 0 0 0 rgba(95, 214, 156, 0.45);
-  }
-  100% {
-    box-shadow: 0 0 0 10px rgba(95, 214, 156, 0);
-  }
-}
-
 @keyframes drawerSlide {
   from {
     transform: translateX(-100%);
   }
   to {
     transform: none;
+  }
+}
+
+/* Phones: the main nav is a fixed bottom tab bar (see TopBar.module.css) */
+@media (max-width: 640px) {
+  :root {
+    --bottom-nav: calc(65px + env(safe-area-inset-bottom));
+  }
+  body:has(nav[data-bottom-nav]) {
+    padding-bottom: var(--bottom-nav);
   }
 }
 

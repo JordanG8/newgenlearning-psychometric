@@ -72,7 +72,7 @@ export function ProfileClient({
             style={{
               width: "68px",
               height: "68px",
-              borderRadius: "99px",
+              borderRadius: "4px",
               background: "var(--line)",
               display: "grid",
               placeItems: "center",
@@ -93,7 +93,7 @@ export function ProfileClient({
                   fontWeight: 600,
                   color: "var(--soft)",
                   border: "1px solid var(--line)",
-                  borderRadius: "999px",
+                  borderRadius: "4px",
                   padding: "3px 10px",
                 }}
               >
@@ -105,7 +105,7 @@ export function ProfileClient({
                   fontWeight: 600,
                   color: user.emailVerified ? "var(--correct)" : "var(--dim)",
                   border: "1px solid var(--line)",
-                  borderRadius: "999px",
+                  borderRadius: "4px",
                   padding: "3px 10px",
                 }}
               >
@@ -118,19 +118,19 @@ export function ProfileClient({
         <section
           style={{ display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", gap: "10px" }}
         >
-          <div style={{ border: "1px solid var(--line)", borderRadius: "1rem", padding: "12px 14px" }}>
+          <div style={{ border: "1px solid var(--line)", borderRadius: "4px", padding: "12px 14px" }}>
             <div style={{ fontSize: "12px", color: "var(--dim)" }}>רצף</div>
             <div style={{ fontSize: "24px", fontWeight: 700, color: "var(--accent-soft)" }}>
               {analytics.streakDays} ימים
             </div>
           </div>
-          <div style={{ border: "1px solid var(--line)", borderRadius: "1rem", padding: "12px 14px" }}>
+          <div style={{ border: "1px solid var(--line)", borderRadius: "4px", padding: "12px 14px" }}>
             <div style={{ fontSize: "12px", color: "var(--dim)" }}>שאלות מאל״ו</div>
             <div style={{ fontSize: "24px", fontWeight: 700 }}>
               {analytics.totalQuestionsSolved}
             </div>
           </div>
-          <div style={{ border: "1px solid var(--line)", borderRadius: "1rem", padding: "12px 14px" }}>
+          <div style={{ border: "1px solid var(--line)", borderRadius: "4px", padding: "12px 14px" }}>
             <div style={{ fontSize: "12px", color: "var(--dim)" }}>סימולציות</div>
             <div style={{ fontSize: "24px", fontWeight: 700 }}>
               {analytics.totalSimulations}
@@ -144,7 +144,7 @@ export function ProfileClient({
           style={{
             background: "var(--surface)",
             border: "1px solid var(--line)",
-            borderRadius: "1.25rem",
+            borderRadius: "4px",
             padding: "22px 24px",
           }}
         >
@@ -164,7 +164,7 @@ export function ProfileClient({
               style={{
                 display: "flex",
                 border: "1px solid var(--line)",
-                borderRadius: "999px",
+                borderRadius: "4px",
                 padding: "3px",
                 gap: "3px",
               }}
@@ -183,7 +183,7 @@ export function ProfileClient({
                     onClick={() => setSimsOnly(f.val)}
                     style={{
                       minHeight: "34px",
-                      borderRadius: "999px",
+                      borderRadius: "4px",
                       border: 0,
                       background: on ? "var(--line)" : "transparent",
                       color: on ? "var(--ink)" : "var(--dim)",
@@ -254,7 +254,7 @@ export function ProfileClient({
                         width: "36px",
                         height: "36px",
                         margin: "-18px 0 0 -18px",
-                        borderRadius: "99px",
+                        borderRadius: "4px",
                         border: 0,
                         background: "transparent",
                         display: "grid",
@@ -266,7 +266,7 @@ export function ProfileClient({
                         style={{
                           width: on ? "18px" : "13px",
                           height: on ? "18px" : "13px",
-                          borderRadius: "99px",
+                          borderRadius: "4px",
                           background: ax.accent,
                           border: "3px solid var(--surface)",
                           boxShadow: `0 0 0 1.5px ${on ? "var(--ink)" : "transparent"}`,
@@ -292,7 +292,7 @@ export function ProfileClient({
             style={{
               background: "var(--surface)",
               border: "1px solid var(--line)",
-              borderRadius: "1.25rem",
+              borderRadius: "4px",
               overflow: "hidden",
             }}
           >
@@ -323,7 +323,7 @@ export function ProfileClient({
                       fontSize: "13px",
                       fontWeight: 600,
                       border: "1px solid var(--line)",
-                      borderRadius: "999px",
+                      borderRadius: "4px",
                       padding: "9px 14px",
                       whiteSpace: "nowrap",
                     }}
@@ -336,7 +336,7 @@ export function ProfileClient({
               <div style={{ padding: "20px", fontSize: "14px", color: "var(--dim)" }}>
                 עדיין אין סימולציות שהושלמו.{" "}
                 <Link href="/exam/new" style={{ color: "var(--accent-soft)" }}>
-                  בנו את הסימולציה הראשונה ←
+                  בנו את הסימולציה הראשונה
                 </Link>
               </div>
             )}
@@ -392,7 +392,7 @@ export function ProfileClient({
                 style={{
                   width: "44px",
                   height: "44px",
-                  borderRadius: "99px",
+                  borderRadius: "4px",
                   border: "1px solid var(--line)",
                   background: "none",
                   color: "var(--soft)",
@@ -447,7 +447,7 @@ export function ProfileClient({
                     style={{
                       flex: 1,
                       height: "8px",
-                      borderRadius: "999px",
+                      borderRadius: "4px",
                       background: "var(--line)",
                       overflow: "hidden",
                     }}
@@ -470,7 +470,7 @@ export function ProfileClient({
               <div
                 style={{
                   border: "1px solid var(--line)",
-                  borderRadius: "1rem",
+                  borderRadius: "4px",
                   padding: "14px 16px",
                   marginTop: "16px",
                   display: "flex",
@@ -539,7 +539,7 @@ export function ProfileClient({
                 justifyContent: "center",
                 alignItems: "center",
                 minHeight: "54px",
-                borderRadius: "999px",
+                borderRadius: "4px",
                 background: "var(--accent-fill)",
                 color: "var(--on-accent)",
                 fontSize: "15px",
@@ -548,7 +548,7 @@ export function ProfileClient({
                 textAlign: "center",
               }}
             >
-              שיעור 5 דק׳: {activeAxis.recommendedLessonTitle} ←
+              שיעור 5 דק׳: {activeAxis.recommendedLessonTitle}
             </Link>
           </aside>
         </>

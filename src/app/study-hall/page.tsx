@@ -59,7 +59,7 @@ async function StudyHallBody() {
         <div
           style={{
             border: "1px solid var(--line)",
-            borderRadius: "1.25rem",
+            borderRadius: "4px",
             padding: "16px 20px",
             display: "flex",
             alignItems: "center",
@@ -84,7 +84,7 @@ async function StudyHallBody() {
             <div
               style={{
                 height: "8px",
-                borderRadius: "999px",
+                borderRadius: "4px",
                 background: "var(--line)",
                 overflow: "hidden",
               }}
@@ -120,7 +120,7 @@ async function StudyHallBody() {
                   style={{
                     width: "9px",
                     height: "9px",
-                    borderRadius: "9px",
+                    borderRadius: "4px",
                     background: g.color,
                   }}
                 />
@@ -134,7 +134,7 @@ async function StudyHallBody() {
                 style={{
                   background: "var(--surface)",
                   border: "1px solid var(--line)",
-                  borderRadius: "1.25rem",
+                  borderRadius: "4px",
                   overflow: "hidden",
                 }}
               >
@@ -159,7 +159,7 @@ async function StudyHallBody() {
                         style={{
                           width: "26px",
                           height: "26px",
-                          borderRadius: "99px",
+                          borderRadius: "4px",
                           flex: "none",
                           display: "grid",
                           placeItems: "center",
@@ -210,7 +210,7 @@ async function StudyHallBody() {
                             fontWeight: 700,
                             color: "var(--on-accent)",
                             background: "var(--accent-fill)",
-                            borderRadius: "999px",
+                            borderRadius: "4px",
                             padding: "3px 10px",
                             whiteSpace: "nowrap",
                           }}
@@ -237,7 +237,7 @@ async function StudyHallBody() {
                           fontSize: "12px",
                           color: "var(--dim)",
                           border: "1px solid var(--line)",
-                          borderRadius: "999px",
+                          borderRadius: "4px",
                           padding: "3px 9px",
                           whiteSpace: "nowrap",
                         }}

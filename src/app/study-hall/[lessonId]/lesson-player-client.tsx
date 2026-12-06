@@ -124,7 +124,7 @@ export function LessonPlayerClient({
               fontSize: "12px",
               color: "var(--dim)",
               border: "1px solid var(--line)",
-              borderRadius: "999px",
+              borderRadius: "4px",
               padding: "3px 10px",
               whiteSpace: "nowrap",
             }}
@@ -173,7 +173,7 @@ export function LessonPlayerClient({
                   style={{
                     display: "block",
                     height: "5px",
-                    borderRadius: "999px",
+                    borderRadius: "4px",
                     background: bar,
                   }}
                 />
@@ -203,7 +203,7 @@ export function LessonPlayerClient({
               style={{
                 background: "var(--surface)",
                 border: "1px solid var(--line)",
-                borderRadius: "1.25rem",
+                borderRadius: "4px",
                 padding: "22px 24px",
               }}
             >
@@ -225,7 +225,7 @@ export function LessonPlayerClient({
             <div
               style={{
                 border: "1px solid var(--line)",
-                borderRadius: "1.25rem",
+                borderRadius: "4px",
                 padding: "20px 24px",
               }}
             >
@@ -263,7 +263,7 @@ export function LessonPlayerClient({
                         style={{
                           width: "22px",
                           height: "22px",
-                          borderRadius: "99px",
+                          borderRadius: "4px",
                           flex: "none",
                           border: isLast ? 0 : `1px solid ${stepBorder}`,
                           background: isLast ? stepAccent : "transparent",
@@ -302,7 +302,7 @@ export function LessonPlayerClient({
               style={{
                 background: "var(--verbal-wash)",
                 border: "1px solid var(--verbal-line-strong)",
-                borderRadius: "1.25rem",
+                borderRadius: "4px",
                 padding: "18px 22px",
               }}
             >
@@ -326,7 +326,7 @@ export function LessonPlayerClient({
               onClick={() => setBeat(2)}
               style={{
                 minHeight: "56px",
-                borderRadius: "999px",
+                borderRadius: "4px",
                 border: 0,
                 background: "var(--accent-fill)",
                 color: "var(--on-accent)",
@@ -334,7 +334,7 @@ export function LessonPlayerClient({
                 fontWeight: 700,
               }}
             >
-              לתרגול מונחה ←
+              לתרגול מונחה
             </button>
           </section>
         )}
@@ -389,7 +389,7 @@ export function LessonPlayerClient({
                     onClick={() => setPicks((p) => ({ ...p, [qi]: num }))}
                     style={{
                       minHeight: "60px",
-                      borderRadius: "1rem",
+                      borderRadius: "4px",
                       border: `1px solid ${bd}`,
                       background: bg,
                       color: "var(--ink)",
@@ -415,7 +415,7 @@ export function LessonPlayerClient({
                     minHeight: "44px",
                     background: "none",
                     border: "1px dashed var(--line)",
-                    borderRadius: "999px",
+                    borderRadius: "4px",
                     color: "var(--soft)",
                     fontSize: "14px",
                     padding: "0 16px",
@@ -440,7 +440,7 @@ export function LessonPlayerClient({
                         ? "var(--correct-line)"
                         : "var(--wrong-line)"
                     }`,
-                    borderRadius: "1.25rem",
+                    borderRadius: "4px",
                     padding: "16px 20px",
                   }}
                 >
@@ -473,7 +473,7 @@ export function LessonPlayerClient({
                   }}
                   style={{
                     minHeight: "56px",
-                    borderRadius: "999px",
+                    borderRadius: "4px",
                     border: 0,
                     background: "var(--accent-fill)",
                     color: "var(--on-accent)",
@@ -481,7 +481,7 @@ export function LessonPlayerClient({
                     fontWeight: 700,
                   }}
                 >
-                  {qi + 1 < guidedList.length ? "לשאלה הבאה ←" : "לבדיקת דקה ←"}
+                  {qi + 1 < guidedList.length ? "לשאלה הבאה" : "לבדיקת דקה"}
                 </button>
               </>
             )}
@@ -497,7 +497,7 @@ export function LessonPlayerClient({
                 alignItems: "center",
                 gap: "16px",
                 border: "1px solid var(--line)",
-                borderRadius: "1.25rem",
+                borderRadius: "4px",
                 padding: "16px 20px",
               }}
             >
@@ -550,7 +550,7 @@ export function LessonPlayerClient({
                   style={{
                     background: "var(--surface)",
                     border: "1px solid var(--line)",
-                    borderRadius: "1.25rem",
+                    borderRadius: "4px",
                     padding: "16px 18px",
                   }}
                 >
@@ -586,7 +586,7 @@ export function LessonPlayerClient({
                           onClick={() => setQuizPicks((qp) => ({ ...qp, [zi]: num }))}
                           style={{
                             minHeight: "48px",
-                            borderRadius: "12px",
+                            borderRadius: "4px",
                             border: `1px solid ${bd}`,
                             background: bg,
                             color: "var(--ink)",
@@ -608,7 +608,7 @@ export function LessonPlayerClient({
                 style={{
                   border: "1px solid var(--correct)",
                   background: "var(--correct-wash)",
-                  borderRadius: "1.25rem",
+                  borderRadius: "4px",
                   padding: "20px 22px",
                   display: "flex",
                   alignItems: "center",
@@ -619,7 +619,7 @@ export function LessonPlayerClient({
                   style={{
                     width: "40px",
                     height: "40px",
-                    borderRadius: "99px",
+                    borderRadius: "4px",
                     background: "var(--correct)",
                     color: "var(--background)",
                     display: "grid",
@@ -652,7 +652,7 @@ export function LessonPlayerClient({
                   href="/study-hall"
                   style={{ fontSize: "14px", fontWeight: 700, whiteSpace: "nowrap" }}
                 >
-                  לחדר הלימוד ←
+                  לחדר הלימוד
                 </Link>
               </div>
             )}
@@ -666,7 +666,7 @@ export function LessonPlayerClient({
                 }}
                 style={{
                   minHeight: "52px",
-                  borderRadius: "999px",
+                  borderRadius: "4px",
                   border: "1px solid var(--accent-line)",
                   background: "var(--accent-wash)",
                   color: "var(--accent-soft)",

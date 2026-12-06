@@ -124,7 +124,7 @@ export function ConfiguratorClient({
         style={{
           background: "var(--surface)",
           border: "1px solid var(--line)",
-          borderRadius: "1.25rem",
+          borderRadius: "4px",
           padding: "24px",
         }}
       >
@@ -142,7 +142,7 @@ export function ConfiguratorClient({
                 onClick={() => setMinutes(p.mins)}
                 style={{
                   minHeight: "56px",
-                  borderRadius: "1rem",
+                  borderRadius: "4px",
                   border: `1px solid ${on ? "var(--verbal)" : "var(--line)"}`,
                   background: on ? "var(--verbal)" : "transparent",
                   color: on ? "var(--background)" : "var(--soft)",
@@ -203,14 +203,14 @@ export function ConfiguratorClient({
         <div
           style={{
             border: `1px solid ${verbal ? "var(--line)" : "var(--line-faint)"}`,
-            borderRadius: "1rem",
+            borderRadius: "4px",
             padding: "14px 16px",
             marginBottom: "10px",
           }}
         >
           <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
             <span style={{ display: "flex", alignItems: "center", gap: "8px", fontSize: "16px", fontWeight: 700 }}>
-              <span style={{ width: "9px", height: "9px", borderRadius: "9px", background: "var(--verbal)" }} />
+              <span style={{ width: "9px", height: "9px", borderRadius: "4px", background: "var(--verbal)" }} />
               מילולי
             </span>
             <button
@@ -222,7 +222,7 @@ export function ConfiguratorClient({
               style={{
                 width: "48px",
                 height: "28px",
-                borderRadius: "999px",
+                borderRadius: "4px",
                 border: 0,
                 background: verbal ? "var(--verbal)" : "var(--line)",
                 position: "relative",
@@ -236,7 +236,7 @@ export function ConfiguratorClient({
                   right: verbal ? "23px" : "3px",
                   width: "22px",
                   height: "22px",
-                  borderRadius: "99px",
+                  borderRadius: "4px",
                   background: "var(--background)",
                   transition: "right 150ms var(--ease)",
                 }}
@@ -263,7 +263,7 @@ export function ConfiguratorClient({
                   style={{
                     fontSize: "13px",
                     padding: "5px 11px",
-                    borderRadius: "999px",
+                    borderRadius: "4px",
                     border: `1px solid ${on ? "var(--verbal-line)" : "var(--line)"}`,
                     background: on ? "var(--verbal-wash)" : "transparent",
                     color: on ? "var(--verbal)" : "var(--dim)",
@@ -280,14 +280,14 @@ export function ConfiguratorClient({
         <div
           style={{
             border: `1px solid ${quant ? "var(--line)" : "var(--line-faint)"}`,
-            borderRadius: "1rem",
+            borderRadius: "4px",
             padding: "14px 16px",
             marginBottom: "10px",
           }}
         >
           <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
             <span style={{ display: "flex", alignItems: "center", gap: "8px", fontSize: "16px", fontWeight: 700 }}>
-              <span style={{ width: "9px", height: "9px", borderRadius: "9px", background: "var(--quant)" }} />
+              <span style={{ width: "9px", height: "9px", borderRadius: "4px", background: "var(--quant)" }} />
               כמותי
             </span>
             <button
@@ -299,7 +299,7 @@ export function ConfiguratorClient({
               style={{
                 width: "48px",
                 height: "28px",
-                borderRadius: "999px",
+                borderRadius: "4px",
                 border: 0,
                 background: quant ? "var(--quant)" : "var(--line)",
                 position: "relative",
@@ -313,7 +313,7 @@ export function ConfiguratorClient({
                   right: quant ? "23px" : "3px",
                   width: "22px",
                   height: "22px",
-                  borderRadius: "99px",
+                  borderRadius: "4px",
                   background: "var(--background)",
                   transition: "right 150ms var(--ease)",
                 }}
@@ -340,7 +340,7 @@ export function ConfiguratorClient({
                   style={{
                     fontSize: "13px",
                     padding: "5px 11px",
-                    borderRadius: "999px",
+                    borderRadius: "4px",
                     border: `1px solid ${on ? "var(--quant-deep)" : "var(--line)"}`,
                     background: on ? "var(--quant-wash)" : "transparent",
                     color: on ? "var(--quant-soft)" : "var(--dim)",
@@ -357,7 +357,7 @@ export function ConfiguratorClient({
         <div
           style={{
             border: `1px solid ${writing ? "var(--line)" : "var(--line-faint)"}`,
-            borderRadius: "1rem",
+            borderRadius: "4px",
             padding: "14px 16px",
           }}
         >
@@ -379,7 +379,7 @@ export function ConfiguratorClient({
               style={{
                 width: "48px",
                 height: "28px",
-                borderRadius: "999px",
+                borderRadius: "4px",
                 border: 0,
                 background: writing ? "var(--verbal)" : "var(--line)",
                 position: "relative",
@@ -393,7 +393,7 @@ export function ConfiguratorClient({
                   right: writing ? "23px" : "3px",
                   width: "22px",
                   height: "22px",
-                  borderRadius: "99px",
+                  borderRadius: "4px",
                   background: "var(--background)",
                   transition: "right 150ms var(--ease)",
                 }}
@@ -412,7 +412,7 @@ export function ConfiguratorClient({
             lineHeight: 1.55,
             color: "var(--soft)",
             border: "1px dashed var(--line)",
-            borderRadius: "1rem",
+            borderRadius: "4px",
             padding: "12px 14px",
           }}
         >
@@ -441,7 +441,7 @@ export function ConfiguratorClient({
         style={{
           marginTop: "16px",
           border: "1px solid var(--line)",
-          borderRadius: "1.25rem",
+          borderRadius: "4px",
           padding: "20px 24px",
           display: "grid",
           gridTemplateColumns: "repeat(3, minmax(0, 1fr))",
@@ -491,7 +491,7 @@ export function ConfiguratorClient({
           justifyContent: "center",
           alignItems: "center",
           height: "60px",
-          borderRadius: "999px",
+          borderRadius: "4px",
           border: 0,
           background: "var(--accent-fill)",
           color: "var(--on-accent)",
@@ -499,7 +499,7 @@ export function ConfiguratorClient({
           fontWeight: 700,
         }}
       >
-        {busy ? "מרכיב סימולציה…" : "התחלת בחינה ←"}
+        {busy ? "מרכיב סימולציה…" : "התחלת בחינה"}
       </button>
     </main>
   );

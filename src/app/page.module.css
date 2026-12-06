@@ -1,100 +1,129 @@
+/* The home screen fits in one viewport: top bar + main fill 100dvh exactly. */
 .page {
-  min-height: 100vh;
+  height: calc(100dvh - var(--bottom-nav, 0px));
+  display: flex;
+  flex-direction: column;
   background: var(--background);
   color: var(--ink);
+  overflow: hidden;
 }
 
 .main {
-  max-width: 34rem;
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  max-width: 60rem;
   margin: 0 auto;
-  padding: 40px 20px 72px;
+  padding: 32px 24px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-content: start;
+  gap: 16px;
+  overflow-y: auto;
+}
+
+.mainIntro {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  justify-content: center;
+  max-width: 28rem;
+  gap: 16px;
+}
+
+.col {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
 }
 
 .card {
-  background: linear-gradient(180deg, var(--surface) 0%, var(--surface-alt) 100%);
+  background: var(--surface);
   border: 1px solid var(--line);
-  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.03) inset, 0 18px 40px -28px rgba(0, 0, 0, 0.8);
-  border-radius: 1.25rem;
-  padding: 28px;
+  border-radius: 4px;
+  padding: 20px;
 }
 
-.cardHead {
+/* One text size for titles and body; hierarchy comes from weight and the score */
+.cardTitle {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.muted {
+  color: var(--dim);
+}
+
+.row {
   display: flex;
   justify-content: space-between;
-  align-items: center;
+  align-items: baseline;
   gap: 12px;
-  flex-wrap: wrap;
-}
-
-.splitPill {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--soft);
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  padding: 4px 12px;
-}
-
-.dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 99px;
 }
 
 .scoreRow {
   display: flex;
   align-items: baseline;
-  gap: 10px;
-  margin-top: 14px;
+  gap: 8px;
+  margin-top: 8px;
 }
 
-.scoreHero {
-  font-size: 92px;
+.score {
+  font-size: 56px;
   font-weight: 700;
-  line-height: 0.95;
-  letter-spacing: -0.035em;
+  line-height: 1;
+  letter-spacing: -0.02em;
 }
 
-.domainGrid {
+.delta {
+  margin-inline-start: auto;
+  font-weight: 600;
+}
+
+.domains {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
-  margin-top: 20px;
+  margin: 20px 0;
 }
 
-.domainTile {
-  border: 1px solid var(--line);
-  border-radius: 1rem;
-  padding: 12px 14px;
+.domain {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 10px 12px;
+}
+
+.domain b {
+  font-size: 20px;
 }
 
 .ladder {
   display: flex;
   gap: 4px;
+  margin-top: 8px;
 }
 
 .ladderSegment {
   flex: 1;
-  height: 10px;
-  border-radius: 3px;
+  height: 8px;
+  border-radius: 2px;
   background: var(--line);
   overflow: hidden;
 }
 
+.ladderFill {
+  width: 100%;
+  height: 100%;
+  background: var(--accent);
+}
+
 .flowTrack {
   position: relative;
-  margin: 30px 0 10px;
-  height: 12px;
-  border-radius: 999px;
+  margin: 28px 0 12px;
+  height: 8px;
+  border-radius: 2px;
   background: var(--line);
 }
 
@@ -105,91 +134,108 @@
   right: 60%;
   width: 20%;
   background: var(--correct-band);
-  border: 1px solid var(--correct-line);
-  border-radius: 999px;
-}
-
-.flowMarkerWrap {
-  position: absolute;
-  top: 50%;
-  transform: translate(50%, -50%);
-  transition: right 600ms var(--ease);
 }
 
 .flowMarker {
+  position: absolute;
+  top: 50%;
+  transform: translate(50%, -50%);
   background: var(--correct);
   color: var(--background);
   font-size: 13px;
   font-weight: 700;
-  padding: 3px 10px;
-  border-radius: 999px;
-  animation: flowRing 1.8s ease-out infinite;
+  padding: 2px 8px;
+  border-radius: 2px;
+}
+
+.leaksCard {
+  flex: 1;
+}
+
+.leaks {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
 }
 
 .leakRow {
   display: flex;
   align-items: center;
-  gap: 14px;
-  padding: 16px 0;
+  gap: 16px;
+  padding: 12px 0;
   border-top: 1px solid var(--line);
+}
+
+.leakRow:first-child {
+  border-top: 0;
+}
+
+.leakTitle {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.leakLink {
+  font-weight: 600;
+  color: var(--accent-soft);
+  white-space: nowrap;
+}
+
+.leakLink:hover {
+  text-decoration: underline;
 }
 
 .primaryCta {
   display: flex;
   justify-content: center;
   align-items: center;
-  height: 60px;
-  border-radius: 999px;
+  min-height: 48px;
+  border-radius: 4px;
   background: var(--accent-fill);
   color: var(--on-accent);
-  box-shadow: 0 10px 30px -12px rgba(36, 87, 243, 0.7);
-  font-size: 18px;
-  font-weight: 700;
-  transition: background 150ms var(--ease), transform 120ms var(--ease);
+  font-weight: 600;
+  transition: background 150ms var(--ease);
 }
 
 .primaryCta:hover {
   background: var(--accent-fill-hover);
 }
 
-.primaryCta:active {
-  transform: scale(0.985);
+.introTitle {
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.2;
 }
 
-.subLinks {
-  display: flex;
-  justify-content: center;
-  gap: 24px;
-  font-size: 14px;
+.introText {
+  font-size: 18px;
   color: var(--soft);
+  margin-bottom: 8px;
 }
 
-.subLinks a:hover {
-  color: var(--accent-soft);
-}
-
-.shelf {
-  margin-top: 20px;
-  border-top: 1px solid var(--line);
-  padding-top: 20px;
-}
-
-.shelfGrid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
-}
-
-.shelfCard {
-  border: 1px solid var(--line);
-  border-radius: 1rem;
-  padding: 14px 16px;
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  transition: border-color 150ms var(--ease);
-}
-
-.shelfCard:hover {
-  border-color: var(--accent-line);
+@media (max-width: 800px) {
+  .main {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 32rem;
+    padding: 16px;
+    gap: 12px;
+  }
+  .col {
+    gap: 12px;
+  }
+  .card {
+    padding: 16px;
+  }
+  .score {
+    font-size: 48px;
+  }
+  .domains {
+    margin: 14px 0;
+  }
+  .leakRow {
+    padding: 10px 0;
+  }
 }
