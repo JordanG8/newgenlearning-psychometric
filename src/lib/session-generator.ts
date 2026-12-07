@@ -20,6 +20,11 @@ export interface SessionConfigInput {
   essayMode?: "short" | "full";
 }
 
+export interface QuestionExposure {
+  seenCount: number;
+  lastSeenAtMs: number;
+}
+
 export interface QuestionCandidate {
   id: string;
   examId: string;
@@ -60,11 +65,40 @@ function shuffleArray<T>(items: T[], rng: () => number = Math.random): T[] {
   return copy;
 }
 
-function selectDomainQuestions(
+function sortUnitsByFreshness(
+  units: QuestionCandidate[][],
+  exposureByQuestionId: ReadonlyMap<string, QuestionExposure>,
+  rng: () => number,
+): QuestionCandidate[][] {
+  const ranked = units.map((unit) => {
+    let seenCount = 0;
+    let lastSeenAtMs = 0;
+    for (const q of unit) {
+      const exp = exposureByQuestionId.get(q.id);
+      if (exp) {
+        if (exp.seenCount > seenCount) seenCount = exp.seenCount;
+        if (exp.lastSeenAtMs > lastSeenAtMs) lastSeenAtMs = exp.lastSeenAtMs;
+      }
+    }
+    return { unit, seenCount, lastSeenAtMs, tie: rng() };
+  });
+
+  ranked.sort((a, b) => {
+    if (a.seenCount !== b.seenCount) return a.seenCount - b.seenCount;
+    if (a.seenCount === 0) return a.tie - b.tie;
+    if (a.lastSeenAtMs !== b.lastSeenAtMs) return a.lastSeenAtMs - b.lastSeenAtMs;
+    return a.tie - b.tie;
+  });
+
+  return ranked.map((r) => r.unit);
+}
+
+function selectDomainUnits(
   candidates: QuestionCandidate[],
   targetCount: number,
   rng: () => number,
-): QuestionCandidate[] {
+  exposureByQuestionId: ReadonlyMap<string, QuestionExposure>,
+): QuestionCandidate[][] {
   if (targetCount <= 0 || candidates.length === 0) return [];
 
   // Group into atomic units: standalone questions OR complete cluster arrays
@@ -86,31 +120,34 @@ function selectDomainQuestions(
     units.push(clusterQuestions);
   }
 
-  // Shuffle units, prioritizing non-cluster first only if targetCount is tiny (< 4) so user gets variety
-  const shuffled = shuffleArray(units, rng);
-  const selected: QuestionCandidate[] = [];
+  // Strictly prioritize unseen -> least-seen -> oldest-seen units while preserving atomic clusters
+  const prioritized = sortUnitsByFreshness(units, exposureByQuestionId, rng);
+  const selectedUnits: QuestionCandidate[][] = [];
+  let selectedCount = 0;
 
-  // First pass: pick units that fit within targetCount (keep clusters atomic!)
-  for (const unit of shuffled) {
-    if (selected.length >= targetCount) break;
-    if (selected.length + unit.length <= targetCount) {
-      selected.push(...unit);
+  for (const unit of prioritized) {
+    if (selectedCount >= targetCount) break;
+    if (selectedCount + unit.length <= targetCount) {
+      selectedUnits.push(unit);
+      selectedCount += unit.length;
     }
   }
 
   // Fallback if targetCount was smaller than every cluster and nothing fit yet
-  if (selected.length === 0 && shuffled.length > 0) {
-    const smallest = [...shuffled].sort((a, b) => a.length - b.length)[0];
-    selected.push(...smallest);
+  if (selectedUnits.length === 0 && prioritized.length > 0) {
+    const smallest = [...prioritized].sort((a, b) => a.length - b.length)[0];
+    selectedUnits.push(smallest);
   }
 
-  return selected;
+  // Shuffle selected units so the test order feels mixed without breaking atomic clusters
+  return shuffleArray(selectedUnits, rng);
 }
 
 export function buildGeneratedPlan(
   config: SessionConfigInput,
   allVerifiedQuestions: QuestionCandidate[],
   rng: () => number = Math.random,
+  exposureByQuestionId: ReadonlyMap<string, QuestionExposure> = new Map(),
 ): GeneratedSessionPlan {
   const essayPrompts = allVerifiedQuestions.filter((q) => q.subtopic === "essay");
   const essayMinutes = config.includeEssay
@@ -123,7 +160,11 @@ export function buildGeneratedPlan(
 
   const pickedEssay =
     config.includeEssay && essayPrompts.length > 0
-      ? shuffleArray(essayPrompts, rng)[0]
+      ? sortUnitsByFreshness(
+          essayPrompts.map((q) => [q]),
+          exposureByQuestionId,
+          rng,
+        )[0][0]
       : null;
 
   const mcMinutes = Math.max(0, config.minutes - (pickedEssay ? essayMinutes : 0));
@@ -163,8 +204,20 @@ export function buildGeneratedPlan(
     quantTarget = totalTargetMc;
   }
 
-  const verbalPicked = selectDomainQuestions(verbalPool, verbalTarget, rng);
-  const quantPicked = selectDomainQuestions(quantPool, quantTarget, rng);
+  const verbalUnits = selectDomainUnits(
+    verbalPool,
+    verbalTarget,
+    rng,
+    exposureByQuestionId,
+  );
+  const quantUnits = selectDomainUnits(
+    quantPool,
+    quantTarget,
+    rng,
+    exposureByQuestionId,
+  );
+  const verbalPicked = verbalUnits.flat();
+  const quantPicked = quantUnits.flat();
 
   const sectionDefinitions: GeneratedSessionPlan["sectionDefinitions"] = [];
   const mcItems: PlannedSectionItem[] = [];
@@ -182,17 +235,32 @@ export function buildGeneratedPlan(
   }
 
   const addDomainSections = (
-    items: QuestionCandidate[],
+    units: QuestionCandidate[][],
+    totalItems: number,
     domain: "verbal" | "quantitative",
     titlePrefix: string,
     totalDomMinutes: number,
   ) => {
-    if (items.length === 0) return;
-    // Split into 2 chapters only for long simulations (>= 100 mins and >= 24 items)
-    const splitTwo = config.minutes >= 100 && items.length >= 24;
+    if (totalItems === 0 || units.length === 0) return;
+    // Split into 2 chapters only for long simulations (>= 100 mins and >= 24 items), on unit boundaries
+    const splitTwo = config.minutes >= 100 && totalItems >= 24 && units.length >= 2;
     if (splitTwo) {
-      const mid = Math.ceil(items.length / 2);
-      const chunks = [items.slice(0, mid), items.slice(mid)];
+      const targetMid = totalItems / 2;
+      let running = 0;
+      let splitUnitIdx = 1;
+      let bestDiff = Number.POSITIVE_INFINITY;
+      for (let idx = 0; idx < units.length - 1; idx++) {
+        running += units[idx].length;
+        const diff = Math.abs(running - targetMid);
+        if (diff < bestDiff) {
+          bestDiff = diff;
+          splitUnitIdx = idx + 1;
+        }
+      }
+      const chunks = [
+        units.slice(0, splitUnitIdx).flat(),
+        units.slice(splitUnitIdx).flat(),
+      ];
       chunks.forEach((chunk, idx) => {
         if (chunk.length === 0) return;
         chunk.forEach((q, qIdx) => {
@@ -213,6 +281,7 @@ export function buildGeneratedPlan(
         secIdx++;
       });
     } else {
+      const items = units.flat();
       items.forEach((q, qIdx) => {
         mcItems.push({
           questionId: q.id,
@@ -235,8 +304,8 @@ export function buildGeneratedPlan(
   const activeDomainCount = (verbalPicked.length > 0 ? 1 : 0) + (quantPicked.length > 0 ? 1 : 0);
   const perDomainMinutes = activeDomainCount > 0 ? Math.round(mcMinutes / activeDomainCount) : 0;
 
-  addDomainSections(verbalPicked, "verbal", "חשיבה מילולית", perDomainMinutes);
-  addDomainSections(quantPicked, "quantitative", "חשיבה כמותית", perDomainMinutes);
+  addDomainSections(verbalUnits, verbalPicked.length, "verbal", "חשיבה מילולית", perDomainMinutes);
+  addDomainSections(quantUnits, quantPicked.length, "quantitative", "חשיבה כמותית", perDomainMinutes);
 
   return {
     essayQuestionId: pickedEssay?.id ?? null,
@@ -277,7 +346,56 @@ export async function createTestSessionInDb(
     difficultyTier: r.difficultyTier,
   }));
 
-  const plan = buildGeneratedPlan(config, candidates);
+  const priorSessions = await db
+    .select({
+      id: testSessions.id,
+      startedAt: testSessions.startedAt,
+      configJson: testSessions.configJson,
+    })
+    .from(testSessions)
+    .where(eq(testSessions.userId, userId));
+
+  const exposureMap = new Map<string, QuestionExposure>();
+  const recordExposure = (questionId: string, seenAtMs: number) => {
+    const prev = exposureMap.get(questionId);
+    if (prev) {
+      prev.seenCount += 1;
+      if (seenAtMs > prev.lastSeenAtMs) prev.lastSeenAtMs = seenAtMs;
+    } else {
+      exposureMap.set(questionId, { seenCount: 1, lastSeenAtMs: seenAtMs });
+    }
+  };
+
+  if (priorSessions.length > 0) {
+    const startedMsBySessionId = new Map<string, number>();
+    for (const s of priorSessions) {
+      const startedMs =
+        s.startedAt instanceof Date
+          ? s.startedAt.getTime()
+          : new Date(s.startedAt).getTime();
+      startedMsBySessionId.set(s.id, Number.isFinite(startedMs) ? startedMs : 0);
+
+      const cfg = s.configJson as { essayQuestionId?: unknown } | null;
+      if (typeof cfg?.essayQuestionId === "string" && cfg.essayQuestionId.length > 0) {
+        recordExposure(cfg.essayQuestionId, startedMsBySessionId.get(s.id) ?? 0);
+      }
+    }
+
+    const priorSessionIds = priorSessions.map((s) => s.id);
+    const priorAnswers = await db
+      .select({
+        sessionId: sessionAnswers.sessionId,
+        questionId: sessionAnswers.questionId,
+      })
+      .from(sessionAnswers)
+      .where(inArray(sessionAnswers.sessionId, priorSessionIds));
+
+    for (const row of priorAnswers) {
+      recordExposure(row.questionId, startedMsBySessionId.get(row.sessionId) ?? 0);
+    }
+  }
+
+  const plan = buildGeneratedPlan(config, candidates, Math.random, exposureMap);
   if (plan.mcItems.length === 0 && !plan.essayQuestionId) {
     throw new Error("לא נמצאו שאלות מאומתות המתאימות להגדרות שנבחרו.");
   }
